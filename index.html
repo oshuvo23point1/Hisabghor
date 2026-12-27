@@ -655,6 +655,10 @@
             </h3>
             <span id="cloudSyncBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">লোকাল মোড</span>
           </div>
+          <div id="cloudShardInfo" class="mb-3 px-3 py-2 rounded-xl bg-teal-50/70 border border-teal-100 text-[11px] text-teal-800 flex items-center justify-between gap-2">
+            <span>প্রতিটি সেকশন ও এন্ট্রি আলাদা ক্লাউড ডকুমেন্টে সংরক্ষিত (১ MB লিমিট নিরাপদ)</span>
+            <span id="cloudShardCount" class="font-bold shrink-0"></span>
+          </div>
           <p class="text-xs text-slate-500 mb-3 leading-relaxed">
             সব ফোনে একসাথে লাইভ হিসাব দেখতে আপনার Firebase Web App এর JSON কনফিগ পেস্ট করে কানেক্ট করুন। কনফিগ না দিলে অ্যাপটি নিজস্ব ব্রাউজারে অফলাইনেই চলবে।
           </p>
@@ -824,6 +828,7 @@
 
       const STORAGE_KEY = 'hisabghor_app_v9';
       const LAST_PHONE_KEY = 'joutho_hisab_last_phone';
+      const SESSION_KEY = 'hisabghor_session_v1';
       const FIREBASE_CFG_KEY = 'joutho_hisab_firebase_cfg';
       const DEFAULT_FIREBASE_CONFIG = {
         apiKey: "AIzaSyBg8tBQ3UCKDv1hPCzk-YeP8or-nv0kL04",
@@ -856,6 +861,42 @@
         if (icon) icon.style.transform = isCashflowOpen ? 'rotate(180deg)' : 'rotate(0deg)';
       }
 
+      function saveSession(userObj) {
+        try {
+          if (userObj && userObj.id) {
+            localStorage.setItem(SESSION_KEY, JSON.stringify({ id: userObj.id, isAdmin: !!userObj.isAdmin }));
+          }
+        } catch (e) {}
+      }
+
+      function clearSession() {
+        try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+      }
+
+      function restoreSession() {
+        try {
+          const raw = localStorage.getItem(SESSION_KEY);
+          if (!raw) return false;
+          const saved = JSON.parse(raw);
+          if (!saved || !saved.id) return false;
+          if (saved.isAdmin && saved.id === 'admin') {
+            currentUser = { id: 'admin', isAdmin: true };
+          } else {
+            const partner = getPartnerById(saved.id);
+            if (!partner) return false;
+            currentUser = { id: partner.id, isAdmin: false };
+          }
+          activeTab = 'home';
+          activeProjectId = null;
+          document.getElementById('loginView').classList.add('hidden');
+          document.getElementById('appShell').classList.remove('hidden');
+          renderApp();
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
       function resetAutoLockTimer() {
         if (autoLockTimerId) {
           clearTimeout(autoLockTimerId);
@@ -868,6 +909,7 @@
           if (!currentUser) return;
           closeMenuDrawer();
           closeModal();
+          clearSession();
           currentUser = null;
           document.getElementById('appShell').classList.add('hidden');
           document.getElementById('loginView').classList.remove('hidden');
@@ -927,42 +969,271 @@
       // PWA install prompt state
       let deferredPwaPrompt = null;
 
-      // Firebase Cloud Sync runtime state
+      // Firebase Cloud Sync runtime state (Sharded Multi-Document Architecture)
       let fbDb = null;
       let fbUnsub = null;
       let isSyncingFromCloud = false;
       let cloudSyncConnected = false;
+      let lastSyncedShardJson = {};
+      let lastCloudShardTotal = 0;
+
+      // IndexedDB for large multi-year local cache (avoids 5 MB localStorage cap)
+      const IDB_NAME = 'hisabghor_idb_v1';
+      const IDB_STORE = 'kv';
+      function openIdb() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      function idbSaveState(st) {
+        openIdb().then(db => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(st, STORAGE_KEY);
+        }).catch(() => {});
+      }
+      function idbLoadState() {
+        return openIdb().then(db => new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        })).catch(() => null);
+      }
+
+      function stripHeavyMediaForLocalFallback(st) {
+        return {
+          ...st,
+          admin: { ...st.admin, photo: '' },
+          partners: (st.partners || []).map(p => ({ ...p, photo: '' })),
+          transactions: (st.transactions || []).map(t => ({ ...t, receipt: '' })),
+          projects: (st.projects || []).map(pr => ({ ...pr, photos: [] }))
+        };
+      }
+
+      function normalizeLoadedState(parsed) {
+        if (!parsed || !parsed.partners || !parsed.admin) return createFreshState();
+        if (!parsed.business) parsed.business = { name: 'হিসাবঘর', subtitle: 'যৌথ মূলধন ও প্রজেক্ট হিসাব', autoLockMinutes: 5 };
+        if (!parsed.admin.phone) parsed.admin.phone = '01521716331';
+        if (typeof parsed.admin.photo === 'undefined') parsed.admin.photo = '';
+        parsed.partners.forEach((p, idx) => {
+          if (!p.phone) p.phone = `017${idx + 1}${idx + 1}${idx + 1}${idx + 1}${idx + 1}${idx + 1}${idx + 1}${idx + 1}`;
+          if (typeof p.photo === 'undefined') p.photo = '';
+        });
+        if (!Array.isArray(parsed.transactions)) parsed.transactions = [];
+        if (!Array.isArray(parsed.projects)) parsed.projects = [];
+        parsed.projects.forEach(pr => {
+          if (!Array.isArray(pr.entries)) pr.entries = [];
+          if (!Array.isArray(pr.photos)) pr.photos = [];
+        });
+        if (!Array.isArray(parsed.history)) parsed.history = [];
+        return parsed;
+      }
+
+      function persistLocalCache(st) {
+        idbSaveState(st);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {
+          // If localStorage exceeds 5 MB after years of photos, keep lightweight copy in localStorage while IndexedDB holds full photos
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(stripHeavyMediaForLocalFallback(st)));
+          } catch (e2) {}
+        }
+      }
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createFreshState();
-          const parsed = JSON.parse(raw);
-          if (!parsed || !parsed.partners || !parsed.admin) return createFreshState();
-          if (!parsed.admin.phone) parsed.admin.phone = '01521716331';
-          if (typeof parsed.admin.photo === 'undefined') parsed.admin.photo = '';
-          parsed.partners.forEach((p, idx) => {
-            if (!p.phone) p.phone = `017${idx + 1}${idx + 1}${idx + 1}${idx + 1}${idx + 1}${idx + 1}${idx + 1}${idx + 1}`;
-            if (typeof p.photo === 'undefined') p.photo = '';
-          });
-          return parsed;
+          return normalizeLoadedState(JSON.parse(raw));
         } catch (e) {
           return createFreshState();
         }
       }
 
+      function cleanDocKey(id) {
+        return String(id || 'x').replace(/[^a-zA-Z0-9_-]/g, '_');
+      }
+
+      // Split state into independent tiny Firestore documents so 1 MiB/doc limit is never reached
+      function stateToShards(st) {
+        const shards = {};
+        shards['settings'] = {
+          _kind: 'settings',
+          schemaVersion: 2,
+          business: st.business || { name: 'হিসাবঘর', subtitle: 'যৌথ মূলধন ও প্রজেক্ট হিসাব', autoLockMinutes: 5 },
+          admin: { ...(st.admin || {}), photo: '' },
+          partners: (st.partners || []).map(p => ({ ...p, photo: '' })),
+          updatedAt: st.updatedAt || Date.now()
+        };
+
+        if (st.admin && st.admin.photo) {
+          shards['avatar__admin'] = { _kind: 'avatar', userId: 'admin', photo: st.admin.photo };
+        }
+        (st.partners || []).forEach(p => {
+          if (p.photo) {
+            shards['avatar__' + cleanDocKey(p.id)] = { _kind: 'avatar', userId: p.id, photo: p.photo };
+          }
+        });
+
+        (st.transactions || []).forEach((tx, idx) => {
+          const key = 'tx__' + cleanDocKey(tx.id || ('idx_' + idx));
+          shards[key] = { _kind: 'tx', _order: idx, ...tx };
+        });
+
+        (st.projects || []).forEach((pr, pIdx) => {
+          const pKey = cleanDocKey(pr.id || ('p_' + pIdx));
+          const { entries, photos, ...projMeta } = pr;
+          shards['proj__' + pKey] = { _kind: 'proj', _order: pIdx, ...projMeta };
+
+          (entries || []).forEach((en, eIdx) => {
+            const eKey = cleanDocKey(en.id || ('e_' + eIdx));
+            shards['pentry__' + pKey + '__' + eKey] = { _kind: 'pentry', projectId: pr.id, _order: eIdx, ...en };
+          });
+
+          (photos || []).forEach((ph, phIdx) => {
+            const phKey = cleanDocKey(ph.id || ('ph_' + phIdx));
+            shards['pphoto__' + pKey + '__' + phKey] = { _kind: 'pphoto', projectId: pr.id, _order: phIdx, ...ph };
+          });
+        });
+
+        (st.history || []).forEach((log, lIdx) => {
+          const lKey = cleanDocKey(log.id || ('l_' + lIdx));
+          shards['log__' + lKey] = { _kind: 'log', _order: lIdx, ...log };
+        });
+
+        return shards;
+      }
+
+      // Reassemble full app state from sharded Firestore documents
+      function shardsToState(shardMap) {
+        const base = shardMap['settings'];
+        if (!base || !base.partners || !base.admin) return null;
+
+        const avatars = {};
+        const txDocs = [];
+        const projDocs = [];
+        const entriesByProj = {};
+        const photosByProj = {};
+        const logDocs = [];
+
+        Object.keys(shardMap).forEach(docId => {
+          if (docId === 'settings' || docId === 'main') return;
+          const d = shardMap[docId];
+          if (!d) return;
+          if (d._kind === 'avatar' || docId.startsWith('avatar__')) {
+            avatars[d.userId || docId.replace('avatar__', '')] = d.photo || '';
+          } else if (d._kind === 'tx' || docId.startsWith('tx__')) {
+            txDocs.push(d);
+          } else if (d._kind === 'proj' || docId.startsWith('proj__')) {
+            projDocs.push(d);
+          } else if (d._kind === 'pentry' || docId.startsWith('pentry__')) {
+            const pid = d.projectId;
+            if (pid) {
+              if (!entriesByProj[pid]) entriesByProj[pid] = [];
+              entriesByProj[pid].push(d);
+            }
+          } else if (d._kind === 'pphoto' || docId.startsWith('pphoto__')) {
+            const pid = d.projectId;
+            if (pid) {
+              if (!photosByProj[pid]) photosByProj[pid] = [];
+              photosByProj[pid].push(d);
+            }
+          } else if (d._kind === 'log' || docId.startsWith('log__')) {
+            logDocs.push(d);
+          }
+        });
+
+        const stripMeta = (obj) => {
+          const copy = { ...obj };
+          delete copy._kind;
+          delete copy._order;
+          delete copy.projectId;
+          return copy;
+        };
+
+        txDocs.sort((a, b) => (a._order ?? 999999) - (b._order ?? 999999) || (b.createdAt || 0) - (a.createdAt || 0));
+        projDocs.sort((a, b) => (a._order ?? 999999) - (b._order ?? 999999) || (b.createdAt || 0) - (a.createdAt || 0));
+        logDocs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0) || (a._order ?? 0) - (b._order ?? 0));
+
+        const projects = projDocs.map(pd => {
+          const cleanProj = stripMeta(pd);
+          const pEntries = (entriesByProj[cleanProj.id] || []).slice()
+            .sort((a, b) => (a._order ?? 999999) - (b._order ?? 999999) || (b.createdAt || 0) - (a.createdAt || 0))
+            .map(stripMeta);
+          const pPhotos = (photosByProj[cleanProj.id] || []).slice()
+            .sort((a, b) => (a._order ?? 999999) - (b._order ?? 999999) || (b.createdAt || 0) - (a.createdAt || 0))
+            .map(stripMeta);
+          return { ...cleanProj, entries: pEntries, photos: pPhotos };
+        });
+
+        const admin = { ...base.admin, photo: avatars['admin'] || base.admin.photo || '' };
+        const partners = (base.partners || []).map(p => ({ ...p, photo: avatars[p.id] || p.photo || '' }));
+
+        return normalizeLoadedState({
+          business: base.business,
+          admin,
+          partners,
+          transactions: txDocs.map(stripMeta),
+          projects,
+          history: logDocs.map(stripMeta),
+          updatedAt: base.updatedAt || 0
+        });
+      }
+
+      // Delta-only batched write so only changed/deleted documents are written to Firestore
+      async function pushShardsToCloud(st, forceAll = false) {
+        if (!fbDb || !cloudSyncConnected) return;
+        const colRef = fbDb.collection('joutho_hisab');
+        const nextShards = stateToShards(st);
+        const nextJsonMap = {};
+        const ops = [];
+
+        Object.keys(nextShards).forEach(docId => {
+          const serialized = JSON.stringify(nextShards[docId]);
+          nextJsonMap[docId] = serialized;
+          if (forceAll || lastSyncedShardJson[docId] !== serialized) {
+            ops.push({ type: 'set', docId, data: nextShards[docId] });
+          }
+        });
+
+        Object.keys(lastSyncedShardJson).forEach(oldId => {
+          if (!(oldId in nextJsonMap) && oldId !== 'main') {
+            ops.push({ type: 'delete', docId: oldId });
+          }
+        });
+
+        lastSyncedShardJson = nextJsonMap;
+        lastCloudShardTotal = Object.keys(nextJsonMap).length;
+        updateCloudSyncIndicators();
+
+        if (!ops.length) return;
+        const CHUNK_SIZE = 400;
+        for (let i = 0; i < ops.length; i += CHUNK_SIZE) {
+          const batch = fbDb.batch();
+          const slice = ops.slice(i, i + CHUNK_SIZE);
+          slice.forEach(op => {
+            const ref = colRef.doc(op.docId);
+            if (op.type === 'set') batch.set(ref, op.data, { merge: false });
+            else batch.delete(ref);
+          });
+          await batch.commit();
+        }
+      }
+
       function saveState() {
         state.updatedAt = Date.now();
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          showToast('স্টোরেজ সংরক্ষণে সমস্যা হয়েছে।', 'error');
-        }
-        // Push to Firebase if live sync is active
+        persistLocalCache(state);
+        // Push only changed sharded documents to Firebase if live sync is active
         if (fbDb && cloudSyncConnected && !isSyncingFromCloud) {
-          try {
-            fbDb.collection('joutho_hisab').doc('main').set(state, { merge: false }).catch(() => {});
-          } catch (e) {}
+          pushShardsToCloud(state, false).catch(() => {});
         }
       }
 
@@ -1052,6 +1323,11 @@
         if (discBtn) {
           discBtn.classList.toggle('hidden', !cloudSyncConnected);
         }
+        const shardCountEl = document.getElementById('cloudShardCount');
+        if (shardCountEl) {
+          const total = lastCloudShardTotal || Object.keys(stateToShards(state)).length;
+          shardCountEl.textContent = `${toBnDigits(total)}টি ডকুমেন্ট`;
+        }
       }
 
       async function connectFirebaseSync(configObj, silent = false) {
@@ -1069,34 +1345,68 @@
             window.firebase.initializeApp(configObj);
           }
           fbDb = window.firebase.firestore();
-          const docRef = fbDb.collection('joutho_hisab').doc('main');
+          const colRef = fbDb.collection('joutho_hisab');
 
-          fbUnsub = docRef.onSnapshot((snap) => {
-            if (snap.exists) {
-              const remote = snap.data();
-              if (remote && remote.partners && remote.admin) {
+          cloudSyncConnected = true;
+          try { localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(configObj)); } catch (e) {}
+          updateCloudSyncIndicators();
+
+          let hasMigratedLegacy = false;
+          fbUnsub = colRef.onSnapshot((querySnap) => {
+            const shardMap = {};
+            let legacyMain = null;
+            querySnap.forEach(docSnap => {
+              if (docSnap.id === 'main') {
+                legacyMain = docSnap.data();
+              } else {
+                shardMap[docSnap.id] = docSnap.data();
+              }
+            });
+
+            if (shardMap['settings']) {
+              const remote = shardsToState(shardMap);
+              if (remote) {
+                const jsonSnapshot = {};
+                Object.keys(shardMap).forEach(k => { jsonSnapshot[k] = JSON.stringify(shardMap[k]); });
+                lastSyncedShardJson = jsonSnapshot;
+                lastCloudShardTotal = Object.keys(shardMap).length;
+                updateCloudSyncIndicators();
+
                 if ((remote.updatedAt || 0) > (state.updatedAt || 0)) {
                   isSyncingFromCloud = true;
                   state = remote;
-                  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+                  persistLocalCache(state);
                   if (currentUser) renderApp();
                   else renderLoginScreen();
                   isSyncingFromCloud = false;
                 }
               }
-            } else {
+            } else if (legacyMain && legacyMain.partners && legacyMain.admin && !hasMigratedLegacy) {
+              // Seamless automatic migration from old single-doc 'main' to unlimited sharded docs
+              hasMigratedLegacy = true;
+              const migrated = normalizeLoadedState(legacyMain);
+              if ((migrated.updatedAt || 0) >= (state.updatedAt || 0)) {
+                isSyncingFromCloud = true;
+                state = migrated;
+                persistLocalCache(state);
+                if (currentUser) renderApp();
+                else renderLoginScreen();
+                isSyncingFromCloud = false;
+              }
               if (!state.updatedAt) state.updatedAt = Date.now();
-              docRef.set(state, { merge: false }).catch(() => {});
+              pushShardsToCloud(state, true)
+                .then(() => colRef.doc('main').delete().catch(() => {}))
+                .catch(() => {});
+            } else if (!querySnap.size) {
+              if (!state.updatedAt) state.updatedAt = Date.now();
+              pushShardsToCloud(state, true).catch(() => {});
             }
           }, () => {
             cloudSyncConnected = false;
             updateCloudSyncIndicators();
           });
 
-          cloudSyncConnected = true;
-          try { localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(configObj)); } catch (e) {}
-          updateCloudSyncIndicators();
-          if (!silent) showToast('Firebase রিয়েল-টাইম সিঙ্ক চালু হয়েছে।');
+          if (!silent) showToast('Firebase রিয়েল-টাইম সিঙ্ক চালু হয়েছে (আলাদা ডকুমেন্ট মোড)।');
           return true;
         } catch (err) {
           cloudSyncConnected = false;
@@ -1399,7 +1709,11 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            callback(canvas.toDataURL('image/jpeg', 0.74));
+            let out = canvas.toDataURL('image/jpeg', 0.72);
+            if (out.length > 220000) {
+              out = canvas.toDataURL('image/jpeg', 0.56);
+            }
+            callback(out);
           };
           img.onerror = () => callback(null);
           img.src = ev.target.result;
@@ -3378,6 +3692,7 @@
         if (normalizePhone(state.admin.phone) === phone && String(state.admin.pin) === pin) {
           setSavedLoginPhone(state.admin.phone);
           currentUser = { id: 'admin', isAdmin: true };
+          saveSession(currentUser);
           activeTab = 'admin';
           activeProjectId = null;
           document.getElementById('loginView').classList.add('hidden');
@@ -3392,6 +3707,7 @@
         if (partner) {
           setSavedLoginPhone(partner.phone);
           currentUser = { id: partner.id, isAdmin: false };
+          saveSession(currentUser);
           activeTab = 'home';
           activeProjectId = null;
           document.getElementById('loginView').classList.add('hidden');
@@ -3453,6 +3769,7 @@
       // Drawer actions
       document.getElementById('logoutBtn').addEventListener('click', () => {
         closeMenuDrawer();
+        clearSession();
         currentUser = null;
         document.getElementById('appShell').classList.add('hidden');
         document.getElementById('loginView').classList.remove('hidden');
@@ -3756,7 +4073,17 @@
       // Boot
       applyTheme();
       setupPwaManifest();
-      renderLoginScreen();
+      if (!restoreSession()) {
+        renderLoginScreen();
+      }
+      idbLoadState().then((idbSt) => {
+        if (!idbSt) return;
+        const norm = normalizeLoadedState(idbSt);
+        if ((norm.updatedAt || 0) >= (state.updatedAt || 0)) {
+          state = norm;
+          if (currentUser) renderApp();
+        }
+      });
 
       // Auto-connect Firebase config silently (uses built-in config unless manually disconnected)
       try {
