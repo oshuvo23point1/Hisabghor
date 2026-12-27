@@ -506,12 +506,12 @@
         </div>
       </section>
 
-      <!-- TAB 3: HISTORY (AUDIT LOG — Admin can delete) -->
+      <!-- TAB 3: HISTORY (AUDIT LOG — Auto-Archive after 30 days, Everyone can view) -->
       <section id="tab-history" class="hidden space-y-4 fade-in">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold text-slate-900">এডিট ও কাজের হিস্ট্রি</h2>
-            <p class="text-xs text-slate-500">কে কখন কী যোগ বা পরিবর্তন করেছেন — সবার জন্য উন্মুক্ত</p>
+            <p class="text-xs text-slate-500">৩০ দিনের পুরোনো হিস্ট্রি স্বয়ংক্রিয়ভাবে মাসিক আর্কাইভে সংরক্ষিত হয় — সবাই দেখতে পারবেন</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="historyCountBadge" class="px-2.5 py-1 rounded-full bg-slate-200/70 text-slate-700 text-xs font-semibold tabular-nums">০ টি</span>
@@ -519,6 +519,10 @@
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> সব হিস্ট্রি মুছুন
             </button>
           </div>
+        </div>
+        <div class="inline-flex p-1 rounded-2xl bg-slate-200/70 gap-1">
+          <button id="histTabRecentBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition bg-white text-slate-900 shadow-xs">সাম্প্রতিক (৩০ দিন)</button>
+          <button id="histTabArchiveBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition text-slate-600 hover:text-slate-900">আর্কাইভ (৩০+ দিন)</button>
         </div>
         <div class="card-surface rounded-3xl p-4 sm:p-5">
           <div id="historyList" class="space-y-3"></div>
@@ -957,6 +961,7 @@
           transactions: [],
           projects: [],
           history: [],
+          archivedHistory: {},
           updatedAt: 0
         };
       }
@@ -965,6 +970,7 @@
       let currentUser = null;
       let activeTab = 'home';
       let activeProjectId = null;
+      let historyTabMode = 'recent';
 
       // PWA install prompt state
       let deferredPwaPrompt = null;
@@ -1033,6 +1039,9 @@
           if (!Array.isArray(pr.photos)) pr.photos = [];
         });
         if (!Array.isArray(parsed.history)) parsed.history = [];
+        if (!parsed.archivedHistory || typeof parsed.archivedHistory !== 'object' || Array.isArray(parsed.archivedHistory)) {
+          parsed.archivedHistory = {};
+        }
         return parsed;
       }
 
@@ -1109,6 +1118,14 @@
           shards['log__' + lKey] = { _kind: 'log', _order: lIdx, ...log };
         });
 
+        const arch = st.archivedHistory || {};
+        Object.keys(arch).forEach(ym => {
+          const items = Array.isArray(arch[ym]) ? arch[ym] : [];
+          if (items.length > 0) {
+            shards['archlog__' + cleanDocKey(ym)] = { _kind: 'archlog', ym, items };
+          }
+        });
+
         return shards;
       }
 
@@ -1123,6 +1140,7 @@
         const entriesByProj = {};
         const photosByProj = {};
         const logDocs = [];
+        const archivedHistory = {};
 
         Object.keys(shardMap).forEach(docId => {
           if (docId === 'settings' || docId === 'main') return;
@@ -1148,6 +1166,9 @@
             }
           } else if (d._kind === 'log' || docId.startsWith('log__')) {
             logDocs.push(d);
+          } else if (d._kind === 'archlog' || docId.startsWith('archlog__')) {
+            const ym = d.ym || docId.replace('archlog__', '');
+            if (Array.isArray(d.items)) archivedHistory[ym] = d.items;
           }
         });
 
@@ -1184,6 +1205,7 @@
           transactions: txDocs.map(stripMeta),
           projects,
           history: logDocs.map(stripMeta),
+          archivedHistory,
           updatedAt: base.updatedAt || 0
         });
       }
@@ -1240,6 +1262,14 @@
       // ================= PWA MANIFEST & INSTALL =================
       function setupPwaManifest() {
         try {
+          if (window.location.protocol === 'https:' && !window.location.hostname.includes('googleusercontent')) {
+            const linkEl = document.getElementById('dynamicManifest');
+            if (linkEl) linkEl.setAttribute('href', '/manifest.json');
+            if ('serviceWorker' in navigator) {
+              navigator.serviceWorker.register('/sw.js').catch(() => {});
+            }
+            return;
+          }
           const iconSvg = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22hgGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23082F32%22/%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230F5D59%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230D9488%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2244%22%20fill%3D%22url%28%23hgGrad%29%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2238%22%20width%3D%2290%22%20height%3D%22116%22%20rx%3D%2218%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2260%22%20width%3D%2244%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%230F766E%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2282%22%20width%3D%2258%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23CBD5E1%22/%3E%3Crect%20x%3D%2260%22%20y%3D%22104%22%20width%3D%2238%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%23CBD5E1%22/%3E%3Crect%20x%3D%2260%22%20y%3D%22126%22%20width%3D%2226%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%2399F6E4%22/%3E%3Ccircle%20cx%3D%22132%22%20cy%3D%22130%22%20r%3D%2228%22%20fill%3D%22%2310B981%22%20stroke%3D%22%230B4745%22%20stroke-width%3D%226%22/%3E%3Cpath%20d%3D%22M120%20130%20L128%20138%20L145%20121%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%227.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E";
           const manifest = {
             name: state.business.name || 'হিসাবঘর',
@@ -1660,6 +1690,44 @@
         });
       }
 
+      const HISTORY_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+
+      function autoArchiveOldHistory() {
+        if (!Array.isArray(state.history) || state.history.length === 0) return false;
+        if (!state.archivedHistory || typeof state.archivedHistory !== 'object') state.archivedHistory = {};
+        const cutoff = Date.now() - HISTORY_RETENTION_MS;
+        const keep = [];
+        let archivedCount = 0;
+        state.history.forEach(item => {
+          const ts = Number(item.timestamp) || 0;
+          if (ts > 0 && ts < cutoff) {
+            const dt = new Date(ts);
+            const ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+            if (!Array.isArray(state.archivedHistory[ym])) state.archivedHistory[ym] = [];
+            const exists = state.archivedHistory[ym].some(x => x.t === ts && x.k === item.action && x.d === item.detail);
+            if (!exists) {
+              state.archivedHistory[ym].push({
+                t: ts,
+                a: item.actorName || '',
+                k: item.action || '',
+                d: item.detail || ''
+              });
+            }
+            archivedCount++;
+          } else {
+            keep.push(item);
+          }
+        });
+        if (archivedCount > 0) {
+          state.history = keep;
+          Object.keys(state.archivedHistory).forEach(ym => {
+            state.archivedHistory[ym].sort((x, y) => (y.t || 0) - (x.t || 0));
+          });
+          return true;
+        }
+        return false;
+      }
+
       function addHistory(action, detail) {
         const acc = getActiveAccount();
         if (!acc) return;
@@ -1671,7 +1739,29 @@
           detail,
           timestamp: Date.now()
         });
-        if (state.history.length > 250) state.history.length = 250;
+        autoArchiveOldHistory();
+      }
+
+      function openItemEditHistoryModal(title, editHistoryList) {
+        const logs = Array.isArray(editHistoryList) ? editHistoryList : [];
+        openModal(`এডিট হিস্ট্রি — ${title}`, `
+          <div class="space-y-3">
+            ${logs.length === 0 ? `<p class="text-xs text-slate-400 text-center py-6">কোনো এডিট হিস্ট্রি নেই।</p>` : logs.map(h => `
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-900">${escapeHtml(h.byName || 'ব্যবহারকারী')} <span class="font-normal text-slate-500">(${escapeHtml(h.byRole || '')})</span></span>
+                  <span class="text-[10px] text-slate-400">${formatTimestamp(h.at)}</span>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed break-words">${escapeHtml(h.summary || '')}</p>
+              </div>
+            `).join('')}
+            <div class="flex justify-end pt-1">
+              <button type="button" id="closeEditHistModalBtn" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-semibold">বন্ধ করুন</button>
+            </div>
+          </div>
+        `, (body) => {
+          body.querySelector('#closeEditHistModalBtn').addEventListener('click', closeModal);
+        });
       }
 
       function showToast(msg, type = 'success') {
@@ -2270,8 +2360,11 @@
                       </button>
                       ${tx.receipt ? `<button type="button" data-open-receipt="${tx.id}" class="inline-flex items-center gap-1 text-[11px] font-medium text-teal-700 hover:underline"><i data-lucide="image" class="w-3 h-3"></i> রসিদ</button>` : ''}
                       ${canVerify ? `<button type="button" data-verify-tx="${tx.id}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2 py-0.5 rounded-lg transition"><i data-lucide="check-circle-2" class="w-3 h-3"></i> যাচাই করুন</button>` : ''}
-                      ${currentUser.isAdmin ? `
+                      ${(tx.editHistory && tx.editHistory.length > 0) ? `<button type="button" data-tx-edit-hist="${tx.id}" class="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded-lg transition"><i data-lucide="history" class="w-3 h-3"></i> এডিট হিস্ট্রি (${toBnDigits(tx.editHistory.length)})</button>` : ''}
+                      ${(currentUser.isAdmin || tx.scope === 'joint' || tx.partnerId === currentUser.id || tx.createdBy === currentUser.id) ? `
                         <button type="button" data-edit-tx="${tx.id}" class="text-[11px] font-medium text-slate-500 hover:text-indigo-700">এডিট</button>
+                      ` : ''}
+                      ${currentUser.isAdmin ? `
                         <button type="button" data-del-tx="${tx.id}" class="text-[11px] font-medium text-slate-400 hover:text-rose-600">মুছুন</button>
                       ` : ''}
                     </div>
@@ -2321,6 +2414,13 @@
               renderHome();
               showToast('সম্মিলিত লেনদেন যাচাই সম্পন্ন হয়েছে।');
             }
+          });
+        });
+
+        container.querySelectorAll('[data-tx-edit-hist]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tx = state.transactions.find(t => t.id === btn.getAttribute('data-tx-edit-hist'));
+            if (tx) openItemEditHistoryModal(tx.type === 'deposit' ? 'টাকা জমা' : 'টাকা উত্তোলন', tx.editHistory);
           });
         });
 
@@ -2485,7 +2585,25 @@
 
             let savedTx = null;
             if (isEdit) {
-              const oldSummary = `${editingTx.type === 'deposit' ? 'জমা' : 'উত্তোলন'} ${formatTaka(editingTx.amount)}`;
+              const changes = [];
+              if (editingTx.type !== type) changes.push(`ধরন: ${editingTx.type === 'deposit' ? 'জমা' : 'উত্তোলন'} → ${type === 'deposit' ? 'জমা' : 'উত্তোলন'}`);
+              if (Number(editingTx.amount) !== Number(amount)) changes.push(`পরিমাণ: ${formatTaka(editingTx.amount)} → ${formatTaka(amount)}`);
+              if (editingTx.date !== date) changes.push(`তারিখ: ${formatBnDate(editingTx.date)} → ${formatBnDate(date)}`);
+              if ((editingTx.note || '') !== note) changes.push(`বিবরণ: “${editingTx.note || '—'}” → “${note || '—'}”`);
+              if (editingTx.scope !== scope || editingTx.partnerId !== partnerId) {
+                const oldWho = editingTx.scope === 'joint' ? 'সম্মিলিত' : (getPartnerById(editingTx.partnerId)?.name || '');
+                const newWho = scope === 'joint' ? 'সম্মিলিত' : (getPartnerById(partnerId)?.name || '');
+                changes.push(`খাত: ${oldWho} → ${newWho}`);
+              }
+              const diffText = changes.length ? changes.join(' · ') : `${type === 'deposit' ? 'জমা' : 'উত্তোলন'} ${formatTaka(amount)} আপডেট`;
+              const acc = getActiveAccount();
+              editingTx.editHistory = Array.isArray(editingTx.editHistory) ? editingTx.editHistory : [];
+              editingTx.editHistory.unshift({
+                at: Date.now(),
+                byName: acc ? acc.name : 'ব্যবহারকারী',
+                byRole: currentUser.isAdmin ? 'অ্যাডমিন' : 'অংশীদার',
+                summary: diffText
+              });
               editingTx.type = type;
               editingTx.scope = scope;
               editingTx.partnerId = partnerId;
@@ -2494,8 +2612,7 @@
               editingTx.note = note;
               editingTx.receipt = receiptData;
               savedTx = editingTx;
-              const newSummary = `${type === 'deposit' ? 'জমা' : 'উত্তোলন'} ${formatTaka(amount)}`;
-              addHistory('লেনদেন এডিট', `${oldSummary} → ${newSummary}`);
+              addHistory('লেনদেন এডিট', diffText);
               showToast('লেনদেন আপডেট হয়েছে।');
             } else {
               const verifiedBy = (scope === 'joint' && !currentUser.isAdmin) ? [currentUser.id] : [];
@@ -2986,6 +3103,8 @@
                   ${e.kind === 'expense' && e.payStatus === 'due' ? `<button type="button" data-mark-paid="${e.id}" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-lg">পরিশোধ করুন</button>` : ''}
                   ${e.kind === 'security' && e.payStatus === 'locked' ? `<button type="button" data-release-sec="${e.id}" class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2 py-0.5 rounded-lg">ফেরত পেয়েছি</button>` : ''}
                   ${e.receipt ? `<button type="button" data-entry-receipt="${e.id}" class="text-[11px] font-medium text-teal-700 hover:underline">রসিদ</button>` : ''}
+                  ${(e.editHistory && e.editHistory.length > 0) ? `<button type="button" data-entry-edit-hist="${e.id}" class="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded-lg transition"><i data-lucide="history" class="w-3 h-3"></i> এডিট হিস্ট্রি (${toBnDigits(e.editHistory.length)})</button>` : ''}
+                  <button type="button" data-edit-entry="${e.id}" class="text-[11px] font-medium text-slate-500 hover:text-indigo-700">এডিট</button>
                   ${currentUser.isAdmin ? `<button type="button" data-del-entry="${e.id}" class="text-[11px] font-medium text-slate-400 hover:text-rose-600">মুছুন</button>` : ''}
                 </div>
               </div>
@@ -3027,6 +3146,20 @@
           btn.addEventListener('click', () => {
             const entry = pr.entries.find(x => x.id === btn.getAttribute('data-entry-receipt'));
             if (entry && entry.receipt) openLightbox(entry.receipt);
+          });
+        });
+
+        list.querySelectorAll('[data-entry-edit-hist]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const entry = pr.entries.find(x => x.id === btn.getAttribute('data-entry-edit-hist'));
+            if (entry) openItemEditHistoryModal(entry.title, entry.editHistory);
+          });
+        });
+
+        list.querySelectorAll('[data-edit-entry]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const entry = pr.entries.find(x => x.id === btn.getAttribute('data-edit-entry'));
+            if (entry) openProjectEntryModal(projectId, entry);
           });
         });
 
@@ -3149,78 +3282,81 @@
         });
       }
 
-      function openProjectEntryModal(projectId) {
+      function openProjectEntryModal(projectId, editingEntry = null) {
         const pr = state.projects.find(p => p.id === projectId);
         if (!pr) return;
-        let receiptData = null;
+        const isEdit = Boolean(editingEntry);
+        const initKind = isEdit ? editingEntry.kind : 'expense';
+        const initCat = isEdit ? (editingEntry.category || 'অন্যান্য') : 'মালামাল';
+        let receiptData = isEdit ? (editingEntry.receipt || null) : null;
 
-        openModal(`${pr.name} — নতুন এন্ট্রি`, `
+        openModal(isEdit ? `${pr.name} — এন্ট্রি এডিট` : `${pr.name} — নতুন এন্ট্রি`, `
           <form id="projEntryForm" class="space-y-4">
             <div class="grid grid-cols-3 gap-2">
               <label class="cursor-pointer">
-                <input type="radio" name="entryKind" value="expense" class="peer hidden" checked />
+                <input type="radio" name="entryKind" value="expense" class="peer hidden" ${initKind === 'expense' ? 'checked' : ''} />
                 <div class="text-center py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:border-rose-500 peer-checked:bg-rose-50 peer-checked:text-rose-700">খরচ</div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="entryKind" value="bill" class="peer hidden" />
+                <input type="radio" name="entryKind" value="bill" class="peer hidden" ${initKind === 'bill' ? 'checked' : ''} />
                 <div class="text-center py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-700">বিল প্রাপ্তি</div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="entryKind" value="security" class="peer hidden" />
+                <input type="radio" name="entryKind" value="security" class="peer hidden" ${initKind === 'security' ? 'checked' : ''} />
                 <div class="text-center py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-700">জামানত</div>
               </label>
             </div>
 
             <div>
               <label class="block text-xs font-medium text-slate-600 mb-1">বিবরণ</label>
-              <input id="entryTitleInput" type="text" required placeholder="যেমন: শ্রমিক বিল, বালু ক্রয়, ১ম রানিং বিল" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600" />
+              <input id="entryTitleInput" type="text" required value="${isEdit ? escapeHtml(editingEntry.title) : ''}" placeholder="যেমন: শ্রমিক বিল, বালু ক্রয়, ১ম রানিং বিল" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">পরিমাণ (৳)</label>
-                <input id="entryAmountInput" type="text" inputmode="numeric" required placeholder="যেমন: 50,000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold tabular-nums focus:outline-none focus:border-teal-600" />
+                <input id="entryAmountInput" type="text" inputmode="numeric" required value="${isEdit ? formatGroupedInput(editingEntry.amount) : ''}" placeholder="যেমন: 50,000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold tabular-nums focus:outline-none focus:border-teal-600" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">তারিখ</label>
-                <input id="entryDateInput" type="date" required value="${todayISO()}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600" />
+                <input id="entryDateInput" type="date" required value="${isEdit ? escapeHtml(editingEntry.date || todayISO()) : todayISO()}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600" />
               </div>
             </div>
 
             <p id="entryAmountWordsHint" class="text-[11px] font-medium text-teal-700 -mt-2 min-h-[16px] leading-snug"></p>
 
-            <div id="entryCategoryWrap">
+            <div id="entryCategoryWrap" class="${initKind === 'expense' ? '' : 'hidden'}">
               <label class="block text-xs font-medium text-slate-600 mb-1.5">খরচের খাত (ক্যাটাগরি)</label>
               <div class="flex flex-wrap gap-1.5">
-                ${['মালামাল', 'শ্রমিক', 'পরিবহন', 'অফিস/টেন্ডার', 'অন্যান্য'].map((cat, idx) => `
+                ${['মালামাল', 'শ্রমিক', 'পরিবহন', 'অফিস/টেন্ডার', 'অন্যান্য'].map((cat) => `
                   <label class="cursor-pointer">
-                    <input type="radio" name="entryCategory" value="${cat}" class="peer hidden" ${idx === 0 ? 'checked' : ''} />
+                    <input type="radio" name="entryCategory" value="${cat}" class="peer hidden" ${initCat === cat ? 'checked' : ''} />
                     <span class="inline-block px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:border-teal-600 peer-checked:bg-teal-50 peer-checked:text-teal-800 transition">${cat}</span>
                   </label>
                 `).join('')}
               </div>
             </div>
 
-            <div id="entryPayStatusWrap">
+            <div id="entryPayStatusWrap" class="${initKind === 'expense' ? '' : 'hidden'}">
               <label class="block text-xs font-medium text-slate-600 mb-1">পরিশোধের অবস্থা</label>
               <select id="entryPayStatusSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-teal-600">
-                <option value="paid">নগদ পরিশোধিত</option>
-                <option value="due">বাকি আছে</option>
+                <option value="paid" ${!isEdit || editingEntry.payStatus !== 'due' ? 'selected' : ''}>নগদ পরিশোধিত</option>
+                <option value="due" ${isEdit && editingEntry.payStatus === 'due' ? 'selected' : ''}>বাকি আছে</option>
               </select>
             </div>
 
-            <div id="entryReleaseDateWrap" class="hidden">
+            <div id="entryReleaseDateWrap" class="${initKind === 'security' ? '' : 'hidden'}">
               <label class="block text-xs font-medium text-slate-600 mb-1">জামানত ফেরতের সম্ভাব্য তারিখ (রিমাইন্ডারের জন্য)</label>
-              <input id="entryReleaseDateInput" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600" />
+              <input id="entryReleaseDateInput" type="date" value="${isEdit ? escapeHtml(editingEntry.releaseDate || '') : ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600" />
             </div>
 
             <div class="flex items-center justify-between pt-1">
               <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-teal-700 cursor-pointer">
                 <i data-lucide="paperclip" class="w-4 h-4"></i>
-                <span id="entryReceiptLabel">রসিদ ছবি (ঐচ্ছিক)</span>
+                <span id="entryReceiptLabel">${receiptData ? 'রসিদ যুক্ত আছে' : 'রসিদ ছবি (ঐচ্ছিক)'}</span>
                 <input id="entryReceiptInput" type="file" accept="image/*" class="hidden" />
               </label>
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">সংরক্ষণ</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">${isEdit ? 'আপডেট করুন' : 'সংরক্ষণ'}</button>
             </div>
           </form>
         `, (body) => {
@@ -3257,7 +3393,7 @@
 
             const payStatus = kind === 'expense'
               ? body.querySelector('#entryPayStatusSelect').value
-              : kind === 'security' ? 'locked' : 'paid';
+              : kind === 'security' ? (isEdit && editingEntry.payStatus === 'released' ? 'released' : 'locked') : 'paid';
             const category = kind === 'expense'
               ? (body.querySelector('input[name="entryCategory"]:checked')?.value || 'অন্যান্য')
               : '';
@@ -3265,27 +3401,54 @@
               ? (body.querySelector('#entryReleaseDateInput').value || '')
               : '';
 
-            pr.entries = pr.entries || [];
-            pr.entries.unshift({
-              id: uid('pe'),
-              kind,
-              category,
-              title,
-              amount,
-              date,
-              payStatus,
-              releaseDate,
-              receipt: receiptData,
-              createdBy: currentUser.id,
-              createdAt: Date.now()
-            });
-
-            const kindBn = kind === 'bill' ? 'বিল প্রাপ্তি' : kind === 'security' ? 'জামানত' : 'খরচ';
-            addHistory(`প্রজেক্ট ${kindBn}`, `${pr.name}: ${title} — ${formatTaka(amount)}`);
+            if (isEdit) {
+              const changes = [];
+              if (editingEntry.title !== title) changes.push(`বিবরণ: “${editingEntry.title}” → “${title}”`);
+              if (Number(editingEntry.amount) !== Number(amount)) changes.push(`পরিমাণ: ${formatTaka(editingEntry.amount)} → ${formatTaka(amount)}`);
+              if (editingEntry.date !== date) changes.push(`তারিখ: ${formatBnDate(editingEntry.date)} → ${formatBnDate(date)}`);
+              if ((editingEntry.category || '') !== category && kind === 'expense') changes.push(`খাত: ${editingEntry.category || '—'} → ${category}`);
+              if (editingEntry.payStatus !== payStatus) changes.push(`অবস্থা পরিবর্তন`);
+              const diffText = changes.length ? changes.join(' · ') : `${title} (${formatTaka(amount)}) আপডেট`;
+              const acc = getActiveAccount();
+              editingEntry.editHistory = Array.isArray(editingEntry.editHistory) ? editingEntry.editHistory : [];
+              editingEntry.editHistory.unshift({
+                at: Date.now(),
+                byName: acc ? acc.name : 'ব্যবহারকারী',
+                byRole: currentUser.isAdmin ? 'অ্যাডমিন' : 'অংশীদার',
+                summary: diffText
+              });
+              editingEntry.kind = kind;
+              editingEntry.category = category;
+              editingEntry.title = title;
+              editingEntry.amount = amount;
+              editingEntry.date = date;
+              editingEntry.payStatus = payStatus;
+              editingEntry.releaseDate = releaseDate;
+              editingEntry.receipt = receiptData;
+              addHistory('প্রজেক্ট এন্ট্রি এডিট', `${pr.name}: ${diffText}`);
+              showToast('প্রজেক্ট এন্ট্রি আপডেট হয়েছে।');
+            } else {
+              pr.entries = pr.entries || [];
+              pr.entries.unshift({
+                id: uid('pe'),
+                kind,
+                category,
+                title,
+                amount,
+                date,
+                payStatus,
+                releaseDate,
+                receipt: receiptData,
+                createdBy: currentUser.id,
+                createdAt: Date.now()
+              });
+              const kindBn = kind === 'bill' ? 'বিল প্রাপ্তি' : kind === 'security' ? 'জামানত' : 'খরচ';
+              addHistory(`প্রজেক্ট ${kindBn}`, `${pr.name}: ${title} — ${formatTaka(amount)}`);
+              showToast('প্রজেক্ট এন্ট্রি সংরক্ষিত হয়েছে।');
+            }
             saveState();
             closeModal();
             renderProjectDetail(projectId);
-            showToast('প্রজেক্ট এন্ট্রি সংরক্ষিত হয়েছে।');
           });
         });
       }
@@ -3358,15 +3521,64 @@
         });
       }
 
-      // ================= TAB 3: HISTORY (Admin-only Delete) =================
+      // ================= TAB 3: HISTORY (30-Day Auto-Archive, Everyone can view) =================
       function renderHistory() {
-        document.getElementById('historyCountBadge').textContent = `${toBnDigits(state.history.length)} টি`;
+        if (autoArchiveOldHistory()) saveState();
+
+        const archObj = state.archivedHistory || {};
+        const archMonths = Object.keys(archObj).filter(k => Array.isArray(archObj[k]) && archObj[k].length > 0).sort().reverse();
+        const totalArchived = archMonths.reduce((acc, ym) => acc + archObj[ym].length, 0);
+
+        const recentBtn = document.getElementById('histTabRecentBtn');
+        const archBtn = document.getElementById('histTabArchiveBtn');
+        if (recentBtn && archBtn) {
+          recentBtn.textContent = `সাম্প্রতিক (${toBnDigits(state.history.length)})`;
+          archBtn.textContent = `আর্কাইভ (${toBnDigits(totalArchived)})`;
+          recentBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${historyTabMode === 'recent' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+          archBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${historyTabMode === 'archive' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+        }
+
+        const badgeCount = historyTabMode === 'recent' ? state.history.length : totalArchived;
+        document.getElementById('historyCountBadge').textContent = `${toBnDigits(badgeCount)} টি`;
         const clearBtn = document.getElementById('clearHistoryBtn');
-        clearBtn.classList.toggle('hidden', !(currentUser.isAdmin && state.history.length > 0));
+        clearBtn.classList.toggle('hidden', !(currentUser.isAdmin && historyTabMode === 'recent' && state.history.length > 0));
 
         const list = document.getElementById('historyList');
+        if (historyTabMode === 'archive') {
+          if (archMonths.length === 0) {
+            list.innerHTML = `<p class="text-xs text-slate-400 text-center py-10">এখনো কোনো আর্কাইভ হিস্ট্রি নেই। ৩০ দিনের পুরোনো হিস্ট্রি স্বয়ংক্রিয়ভাবে এখানে জমা হবে।</p>`;
+            return;
+          }
+          list.innerHTML = archMonths.map(ym => {
+            const [y, m] = ym.split('-');
+            const mLabel = `${bnMonths[Number(m) - 1] || m} ${toBnDigits(y)}`;
+            const items = archObj[ym] || [];
+            return `
+              <div class="rounded-2xl border border-slate-100 bg-slate-50/60 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-teal-800">${mLabel} — আর্কাইভ</span>
+                  <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 text-[10px] font-semibold">${toBnDigits(items.length)} টি</span>
+                </div>
+                <div class="space-y-2">
+                  ${items.map(it => `
+                    <div class="text-xs border-t border-slate-200/60 pt-2 first:border-0 first:pt-0">
+                      <div class="flex flex-wrap items-center justify-between gap-1">
+                        <span class="font-semibold text-slate-800">${escapeHtml(it.a)} <span class="font-normal text-slate-500">· ${escapeHtml(it.k)}</span></span>
+                        <span class="text-[10px] text-slate-400">${formatTimestamp(it.t)}</span>
+                      </div>
+                      <p class="text-slate-600 mt-0.5 break-words">${escapeHtml(it.d)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('');
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+
         if (state.history.length === 0) {
-          list.innerHTML = `<p class="text-xs text-slate-400 text-center py-10">এখনো কোনো কার্যক্রম রেকর্ড হয়নি।</p>`;
+          list.innerHTML = `<p class="text-xs text-slate-400 text-center py-10">গত ৩০ দিনে কোনো কার্যক্রম রেকর্ড হয়নি।</p>`;
           return;
         }
         list.innerHTML = state.history.map(item => `
@@ -3883,6 +4095,15 @@
       });
 
       // History clear (Admin only)
+      document.getElementById('histTabRecentBtn').addEventListener('click', () => {
+        historyTabMode = 'recent';
+        renderHistory();
+      });
+      document.getElementById('histTabArchiveBtn').addEventListener('click', () => {
+        historyTabMode = 'archive';
+        renderHistory();
+      });
+
       document.getElementById('clearHistoryBtn').addEventListener('click', () => {
         if (!currentUser || !currentUser.isAdmin) return;
         openConfirmModal('সব হিস্ট্রি মুছবেন?', 'এডিট ও কাজের সব হিস্ট্রি স্থায়ীভাবে মুছে যাবে। হিসাবের লেনদেন অক্ষুণ্ণ থাকবে।', 'সব হিস্ট্রি মুছুন', () => {
@@ -4021,7 +4242,7 @@
           try {
             const data = JSON.parse(ev.target.result);
             if (!data.partners || !data.admin) throw new Error('invalid');
-            state = data;
+            state = normalizeLoadedState(data);
             saveState();
             renderApp();
             showToast('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে।');
@@ -4038,6 +4259,7 @@
           state.transactions = [];
           state.projects = [];
           state.history = [];
+          state.archivedHistory = {};
           saveState();
           renderApp();
           showToast('সব হিসাব পরিষ্কার করা হয়েছে।', 'info');
