@@ -73,40 +73,157 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Refined Dark Theme */
-    html.dark body { background-color: #0B1120; color: #F1F5F9; }
+    /* Eye-Friendly Warm-Slate Dark Theme (100% Coverage, High Legibility, Low Glare) */
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0F141B; color: #E7EDF5; }
     html.dark .card-surface {
-      background: #111827;
-      border-color: #1F2937;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      background: #171E28;
+      border-color: #263141;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
     }
     html.dark header, html.dark nav.fixed {
-      background: rgba(17, 24, 39, 0.92) !important;
-      border-color: #1F2937 !important;
+      background: rgba(18, 25, 34, 0.96) !important;
+      border-color: #263244 !important;
     }
     html.dark #menuDrawerPanel, html.dark #modalDialog {
-      background: #111827 !important;
-      color: #F1F5F9;
-      border: 1px solid #1F2937;
+      background: #171E28 !important;
+      color: #E7EDF5;
+      border: 1px solid #2A3647;
     }
-    html.dark .bg-white { background-color: #111827 !important; }
-    html.dark .bg-slate-50, html.dark .bg-slate-50\/70, html.dark .bg-slate-50\/60, html.dark .bg-slate-50\/50, html.dark .bg-slate-50\/40 {
-      background-color: #1A2333 !important;
+    /* Neutral Surfaces */
+    html.dark .bg-white, html.dark .bg-white\/95, html.dark .bg-white\/90, html.dark .bg-white\/80 {
+      background-color: #171E28 !important;
     }
-    html.dark .bg-slate-100, html.dark .bg-slate-100\/90 { background-color: #1E293B !important; }
-    html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-200\/90, html.dark .border-slate-200\/80 {
-      border-color: #243044 !important;
+    html.dark .bg-slate-50, html.dark .bg-slate-50\/90, html.dark .bg-slate-50\/70, html.dark .bg-slate-50\/60, html.dark .bg-slate-50\/50, html.dark .bg-slate-50\/40 {
+      background-color: #1E2734 !important;
     }
-    html.dark .text-slate-900, html.dark .text-slate-800 { color: #F8FAFC !important; }
-    html.dark .text-slate-700, html.dark .text-slate-600 { color: #CBD5E1 !important; }
-    html.dark .text-slate-500, html.dark .text-slate-400 { color: #94A3B8 !important; }
+    html.dark .bg-slate-100, html.dark .bg-slate-100\/90, html.dark .bg-slate-100\/80 {
+      background-color: #232E3E !important;
+    }
+    html.dark .bg-slate-200, html.dark .bg-slate-200\/80, html.dark .bg-slate-200\/70 {
+      background-color: #2A374A !important;
+    }
+    html.dark .bg-slate-300 { background-color: #475569 !important; }
+    html.dark .hover\:bg-slate-50:hover, html.dark .hover\:bg-slate-100:hover, html.dark .hover\:bg-slate-200:hover {
+      background-color: #263345 !important;
+    }
+    /* Soft Translucent Tinted Surfaces — Every 50 & 100 Variant Covered */
+    html.dark .bg-teal-50, html.dark .bg-teal-50\/80, html.dark .bg-teal-50\/70, html.dark .bg-teal-50\/50, html.dark .bg-teal-100,
+    html.dark .hover\:bg-teal-50:hover, html.dark .hover\:bg-teal-50\/60:hover, html.dark .hover\:bg-teal-100:hover,
+    html.dark .peer:checked ~ .peer-checked\:bg-teal-50 {
+      background-color: rgba(20, 184, 166, 0.18) !important;
+    }
+    html.dark .bg-emerald-50, html.dark .bg-emerald-50\/70, html.dark .bg-emerald-100,
+    html.dark .hover\:bg-emerald-100:hover, html.dark .peer:checked ~ .peer-checked\:bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.18) !important;
+    }
+    html.dark .bg-rose-50, html.dark .bg-rose-50\/70, html.dark .bg-rose-100,
+    html.dark .hover\:bg-rose-50:hover, html.dark .hover\:bg-rose-100:hover, html.dark .peer:checked ~ .peer-checked\:bg-rose-50 {
+      background-color: rgba(244, 63, 94, 0.18) !important;
+    }
+    html.dark .bg-amber-50, html.dark .bg-amber-50\/90, html.dark .bg-amber-50\/70, html.dark .bg-amber-100,
+    html.dark .hover\:bg-amber-100:hover, html.dark .hover\:bg-amber-100\/80:hover {
+      background-color: rgba(245, 158, 11, 0.18) !important;
+    }
+    html.dark .bg-indigo-50, html.dark .bg-indigo-100,
+    html.dark .hover\:bg-indigo-50:hover, html.dark .hover\:bg-indigo-100:hover, html.dark .peer:checked ~ .peer-checked\:bg-indigo-50 {
+      background-color: rgba(99, 102, 241, 0.2) !important;
+    }
+    /* Borders — Every Opacity Variant Covered */
+    html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-200\/90, html.dark .border-slate-200\/80, html.dark .border-slate-200\/70, html.dark .border-slate-200\/60 {
+      border-color: #283446 !important;
+    }
+    html.dark .border-teal-100, html.dark .border-teal-200 { border-color: rgba(45, 212, 191, 0.3) !important; }
+    html.dark .border-emerald-100, html.dark .border-emerald-200 { border-color: rgba(52, 211, 153, 0.3) !important; }
+    html.dark .border-rose-100, html.dark .border-rose-200 { border-color: rgba(251, 113, 133, 0.32) !important; }
+    html.dark .border-amber-100, html.dark .border-amber-200, html.dark .border-amber-200\/80, html.dark .border-amber-200\/70 {
+      border-color: rgba(251, 191, 36, 0.34) !important;
+    }
+    html.dark .border-indigo-100, html.dark .border-indigo-200 { border-color: rgba(129, 140, 248, 0.34) !important; }
+    /* Text Hierarchy (Soft Off-White + Luminous High-Contrast Accents) */
+    html.dark .text-slate-900, html.dark .text-slate-800, html.dark .hover\:text-slate-900:hover { color: #EDF2F8 !important; }
+    html.dark .text-slate-700, html.dark .text-slate-600, html.dark .hover\:text-slate-600:hover { color: #C2CFDF !important; }
+    html.dark .text-slate-500, html.dark .text-slate-400 { color: #90A3BC !important; }
+    html.dark .text-teal-700, html.dark .text-teal-800, html.dark .text-teal-900,
+    html.dark .hover\:text-teal-700:hover, html.dark .hover\:text-teal-800:hover,
+    html.dark .peer:checked ~ .peer-checked\:text-teal-800 {
+      color: #5EEAD4 !important;
+    }
+    html.dark .text-emerald-600, html.dark .text-emerald-700, html.dark .text-emerald-800,
+    html.dark .peer:checked ~ .peer-checked\:text-emerald-700 {
+      color: #34D399 !important;
+    }
+    html.dark .text-rose-600, html.dark .text-rose-700, html.dark .text-rose-800,
+    html.dark .hover\:text-rose-600:hover,
+    html.dark .peer:checked ~ .peer-checked\:text-rose-600, html.dark .peer:checked ~ .peer-checked\:text-rose-700 {
+      color: #FB7185 !important;
+    }
+    html.dark .text-amber-600, html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-amber-900 {
+      color: #FCD34D !important;
+    }
+    html.dark .text-indigo-600, html.dark .text-indigo-700, html.dark .hover\:text-indigo-700:hover,
+    html.dark .peer:checked ~ .peer-checked\:text-indigo-700, html.dark .peer:checked ~ .peer-checked\:text-indigo-800 {
+      color: #A5B4FC !important;
+    }
+    /* Menu Bar, Bottom Nav, Desktop Nav & 3-Bar Drawer Dark Polish */
+    html.dark nav.fixed {
+      background: rgba(18, 25, 34, 0.97) !important;
+      border-top-color: #283548 !important;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+    }
+    html.dark .mobile-tab { color: #96A8C0 !important; }
+    html.dark .mobile-tab.text-teal-700 {
+      color: #5EEAD4 !important;
+      background-color: rgba(20, 184, 166, 0.18) !important;
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.25);
+    }
+    html.dark #desktopNav { background-color: #121821 !important; border: 1px solid #263244; }
+    html.dark .nav-tab { color: #9FB0C7 !important; }
+    html.dark .nav-tab.bg-white { background-color: #223042 !important; color: #5EEAD4 !important; }
+    html.dark #menuDrawerBtn, html.dark #notifBellBtn {
+      background-color: #1E2734 !important;
+      border-color: #303E52 !important;
+      color: #E7EDF5 !important;
+    }
+    html.dark #menuDrawerPanel {
+      background: #151C26 !important;
+      border-left: 1px solid #283548 !important;
+    }
+    html.dark #menuDrawerPanel button { color: #DCE5F2; }
+    html.dark #menuDrawerPanel button:hover { background-color: #222D3D !important; }
+    html.dark #menuDrawerPanel #logoutBtn {
+      background-color: rgba(244, 63, 94, 0.18) !important;
+      color: #FB7185 !important;
+      border: 1px solid rgba(251, 113, 133, 0.3);
+    }
+    html.dark #menuDrawerPanel #closeMenuDrawerBtn {
+      background-color: #222D3D !important;
+      color: #CBD5E1 !important;
+    }
+    /* Inputs, Selects & Focus States */
     html.dark input, html.dark select, html.dark textarea {
-      background-color: #0F172A !important;
-      border-color: #293548 !important;
-      color: #F8FAFC !important;
+      background-color: #121821 !important;
+      border-color: #2E3B4E !important;
+      color: #EDF2F8 !important;
     }
+    html.dark input::placeholder, html.dark textarea::placeholder { color: #6F829B !important; }
+    html.dark input:focus, html.dark select:focus, html.dark textarea:focus {
+      border-color: #2DD4BF !important;
+      background-color: #151C26 !important;
+    }
+    /* Hero Card & Active Buttons Stay Crisp */
     html.dark .hero-balance {
-      background: linear-gradient(135deg, #06282A 0%, #0D4A47 55%, #0F5E5B 100%);
+      background: linear-gradient(135deg, #0A2E31 0%, #10494A 55%, #125A58 100%);
+      border: 1px solid rgba(94, 234, 212, 0.22);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+    }
+    html.dark .hero-balance .bg-white {
+      background-color: #E6FFFA !important;
+      color: #0D4A47 !important;
+    }
+    html.dark .hero-balance .bg-white\/15 {
+      background-color: rgba(255, 255, 255, 0.14) !important;
+      color: #F0FDFA !important;
     }
 
     /* Print A4 Clean Report */
@@ -728,7 +845,7 @@
 
   <!-- 3-BAR SLIDE-OVER MENU DRAWER -->
   <div id="menuDrawerRoot" class="hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex justify-end">
-    <div id="menuDrawerPanel" class="bg-white w-72 max-w-[85vw] h-full shadow-2xl flex flex-col justify-between p-5 fade-in">
+    <div id="menuDrawerPanel" class="bg-white w-72 max-w-[85vw] h-full overflow-y-auto shadow-2xl flex flex-col justify-between p-5 fade-in">
       <div class="space-y-4">
         <!-- Drawer Top -->
         <div class="flex items-center justify-between">

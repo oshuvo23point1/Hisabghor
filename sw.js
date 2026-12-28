@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hisabghor-v6';
+const CACHE_NAME = 'hisabghor-v9';
 const CORE_ASSETS = [
   '/',
   '/index.html',
