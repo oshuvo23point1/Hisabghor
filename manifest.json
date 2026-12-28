@@ -1,19 +1,41 @@
 {
+  "id": "/",
   "name": "হিসাবঘর — যৌথ মূলধন ও প্রজেক্ট হিসাব",
   "short_name": "হিসাবঘর",
-  "description": "৩ অংশীদারের ঠিকাদারি প্রজেক্ট ও মূলধন ব্যবস্থাপনা অ্যাপ",
+  "description": "যৌথ মূলধন, প্রজেক্ট খরচ, বিল ও অংশীদারদের হিসাব ব্যবস্থাপনা",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#F6F8FB",
   "theme_color": "#0F766E",
+  "categories": [
+    "finance",
+    "business",
+    "productivity"
+  ],
   "icons": [
     {
-      "src": "/icon.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
