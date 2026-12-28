@@ -343,7 +343,7 @@
           </svg>
           <div class="min-w-0">
             <h1 id="headerBizName" class="font-bold text-slate-900 text-base truncate leading-tight">হিসাবঘর</h1>
-            <p id="headerBizSub" class="text-[11px] text-slate-500 truncate">যৌথ প্রজেক্ট ও মূলধন হিসাব</p>
+            <p id="headerBizSub" class="text-xs text-slate-500 truncate">যৌথ প্রজেক্ট ও মূলধন হিসাব</p>
           </div>
         </div>
 
@@ -360,7 +360,7 @@
         <div class="flex items-center gap-2 shrink-0">
           <button id="notifBellBtn" type="button" aria-label="নোটিফিকেশন" class="relative w-10 h-10 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 active:scale-95 text-slate-700 flex items-center justify-center transition">
             <i data-lucide="bell" class="w-5 h-5"></i>
-            <span id="notifUnreadBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">০</span>
+            <span id="notifUnreadBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shadow-xs">০</span>
           </button>
           <button id="menuDrawerBtn" type="button" aria-label="মেনু" class="w-10 h-10 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 active:scale-95 text-slate-700 flex items-center justify-center transition">
             <i data-lucide="menu" class="w-5 h-5"></i>
@@ -394,13 +394,13 @@
             <div>
               <div class="inline-flex items-center gap-1.5 text-xs text-teal-100/90 font-medium mb-1">
                 <span>ব্যবসার বর্তমান তহবিল</span>
-                <span id="roleModeBadge" class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold"></span>
+                <span id="roleModeBadge" class="px-2 py-0.5 rounded-full bg-white/15 text-xs font-semibold"></span>
                 <button id="togglePrivacyBtn" type="button" title="টাকা লুকান / দেখুন" class="ml-1 w-6 h-6 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
                   <i id="privacyEyeIcon" data-lucide="eye" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
               <div id="heroNetBalance" class="text-3xl sm:text-4xl font-bold tracking-tight tabular-nums">৳ ০</div>
-              <div id="heroNetBalanceWords" class="text-[11px] text-teal-100/80 font-medium mt-0.5 leading-snug">শূন্য টাকা</div>
+              <div id="heroNetBalanceWords" class="text-xs text-teal-100/80 font-medium mt-0.5 leading-snug">শূন্য টাকা</div>
             </div>
 
             <!-- Primary Quick Actions -->
@@ -419,15 +419,15 @@
           <!-- 3 Compact Metrics Row -->
           <div class="relative grid grid-cols-3 gap-2.5 mt-5 pt-4 border-t border-white/15">
             <div>
-              <div class="text-[11px] text-teal-100/80">মোট জমা</div>
+              <div class="text-xs text-teal-100/80">মোট জমা</div>
               <div id="heroTotalDeposit" class="text-sm sm:text-base font-semibold tabular-nums mt-0.5">৳ ০</div>
             </div>
             <div>
-              <div class="text-[11px] text-teal-100/80">মোট উত্তোলন</div>
+              <div class="text-xs text-teal-100/80">মোট উত্তোলন</div>
               <div id="heroTotalWithdraw" class="text-sm sm:text-base font-semibold tabular-nums mt-0.5">৳ ০</div>
             </div>
             <div>
-              <div class="text-[11px] text-teal-100/80">প্রজেক্ট স্থিতি</div>
+              <div class="text-xs text-teal-100/80">প্রজেক্ট স্থিতি</div>
               <div id="heroProjectNet" class="text-sm sm:text-base font-semibold tabular-nums mt-0.5">৳ ০</div>
             </div>
           </div>
@@ -437,7 +437,7 @@
         <div>
           <div class="flex items-center justify-between mb-2.5">
             <h2 class="text-sm font-bold text-slate-800">অংশীদারদের হিসাব</h2>
-            <span class="text-[11px] text-slate-400">বিস্তারিত দেখতে ক্লিক করুন</span>
+            <span class="text-xs text-slate-400">বিস্তারিত দেখতে ক্লিক করুন</span>
           </div>
           <div id="partnerSummaryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         </div>
@@ -451,16 +451,17 @@
               </span>
               <div class="min-w-0">
                 <h2 class="text-xs sm:text-sm font-bold text-slate-900">গত ৬ মাসের ক্যাশফ্লো চার্ট</h2>
-                <p class="text-[11px] text-slate-500 truncate">মাসিক জমা বনাম উত্তোলন ও খরচ</p>
+                <p class="text-xs text-slate-500 truncate">মাসিক জমা বনাম উত্তোলন ও খরচ</p>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span id="cashflowToggleText" class="text-[11px] font-semibold text-teal-700">দেখুন</span>
-              <i id="cashflowToggleIcon" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform"></i>
+            <div class="flex items-center shrink-0">
+              <span class="w-8 h-8 rounded-xl bg-slate-100 text-teal-700 flex items-center justify-center">
+                <i id="cashflowToggleIcon" data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+              </span>
             </div>
           </button>
           <div id="cashflowChartBody" class="hidden mt-3.5 pt-3.5 border-t border-slate-100">
-            <div class="flex items-center justify-end gap-3 text-[11px] font-medium text-slate-500 mb-2">
+            <div class="flex items-center justify-end gap-3 text-xs font-medium text-slate-500 mb-2">
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-teal-600"></span>জমা</span>
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-400"></span>ব্যয়</span>
             </div>
@@ -517,7 +518,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <button id="openAllDuesBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100/80 text-amber-800 text-xs font-semibold transition">
                 <i data-lucide="wallet-cards" class="w-4 h-4"></i> বকেয়া
-                <span id="allDuesCountBadge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-600 text-white text-[10px] font-bold tabular-nums">০</span>
+                <span id="allDuesCountBadge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-600 text-white text-xs font-bold tabular-nums">০</span>
               </button>
               <button id="openProfitLossBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-teal-500 hover:text-teal-700 text-slate-700 text-xs font-semibold transition">
                 <i data-lucide="bar-chart-3" class="w-4 h-4"></i> লাভ-ক্ষতি
@@ -538,11 +539,11 @@
               <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> সব প্রজেক্ট
             </button>
             <div id="projectAdminActions" class="hidden flex items-center gap-2">
-              <button id="editCurrentProjectBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-xl transition">
-                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> এডিট
+              <button id="editCurrentProjectBtn" type="button" title="প্রজেক্ট এডিট" aria-label="প্রজেক্ট এডিট" class="w-9 h-9 rounded-xl text-indigo-700 bg-indigo-50 hover:bg-indigo-100 inline-flex items-center justify-center transition">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
               </button>
-              <button id="deleteCurrentProjectBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-xl transition">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> মুছুন
+              <button id="deleteCurrentProjectBtn" type="button" title="প্রজেক্ট মুছুন" aria-label="প্রজেক্ট মুছুন" class="w-9 h-9 rounded-xl text-rose-700 bg-rose-50 hover:bg-rose-100 inline-flex items-center justify-center transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
@@ -553,7 +554,7 @@
               <div>
                 <div class="flex items-center gap-2">
                   <h2 id="detailProjectName" class="text-lg font-bold text-slate-900">প্রজেক্ট</h2>
-                  <span id="detailProjectStatus" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"></span>
+                  <span id="detailProjectStatus" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
                 </div>
                 <p id="detailProjectNote" class="text-xs text-slate-500 mt-1"></p>
                 <div id="detailProjectMetaRow" class="flex flex-wrap items-center gap-2 mt-2"></div>
@@ -565,7 +566,7 @@
 
             <!-- Project Progress Bar -->
             <div class="mt-4">
-              <div class="flex items-center justify-between text-[11px] mb-1">
+              <div class="flex items-center justify-between text-xs mb-1">
                 <span class="font-semibold text-slate-600">কাজের অগ্রগতি</span>
                 <span id="detailProgressLabel" class="font-bold text-teal-700 tabular-nums">০%</span>
               </div>
@@ -576,23 +577,23 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-4 pt-4 border-t border-slate-100">
               <div class="bg-slate-50 rounded-2xl p-3">
-                <div class="text-[11px] text-slate-500">মোট খরচ</div>
+                <div class="text-xs text-slate-500">মোট খরচ</div>
                 <div id="detailTotalExpense" class="text-sm font-bold text-rose-600 tabular-nums mt-0.5">৳ ০</div>
               </div>
               <div class="bg-slate-50 rounded-2xl p-3">
-                <div class="text-[11px] text-slate-500">বাকি (পাওনা)</div>
+                <div class="text-xs text-slate-500">বাকি (পাওনা)</div>
                 <div id="detailTotalDue" class="text-sm font-bold text-amber-600 tabular-nums mt-0.5">৳ ০</div>
               </div>
               <div class="bg-slate-50 rounded-2xl p-3">
-                <div class="text-[11px] text-slate-500">বিল প্রাপ্তি</div>
+                <div class="text-xs text-slate-500">বিল প্রাপ্তি</div>
                 <div id="detailTotalBill" class="text-sm font-bold text-emerald-600 tabular-nums mt-0.5">৳ ০</div>
               </div>
               <div class="bg-slate-50 rounded-2xl p-3">
-                <div class="text-[11px] text-slate-500">আটক জামানত</div>
+                <div class="text-xs text-slate-500">আটক জামানত</div>
                 <div id="detailTotalSecurity" class="text-sm font-bold text-indigo-600 tabular-nums mt-0.5">৳ ০</div>
               </div>
               <div class="col-span-2 sm:col-span-1 bg-teal-50/70 rounded-2xl p-3">
-                <div class="text-[11px] text-teal-800">নিট লাভ / ক্ষতি</div>
+                <div class="text-xs text-teal-800">নিট লাভ / ক্ষতি</div>
                 <div id="detailProjectProfit" class="text-sm font-bold text-teal-900 tabular-nums mt-0.5">৳ ০</div>
               </div>
             </div>
@@ -609,7 +610,7 @@
             <div class="flex items-center justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-sm font-bold text-slate-900">সাইটের কাজের ফটো লগ</h3>
-                <p class="text-[11px] text-slate-500">কাজের অগ্রগতির ছবি তারিখসহ সংরক্ষণ করুন</p>
+                <p class="text-xs text-slate-500">কাজের অগ্রগতির ছবি তারিখসহ সংরক্ষণ করুন</p>
               </div>
               <button id="addSitePhotoBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold transition">
                 <i data-lucide="camera" class="w-3.5 h-3.5"></i> ছবি যোগ
@@ -622,7 +623,7 @@
           <div class="card-surface rounded-3xl p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2 mb-3">
               <h3 class="text-sm font-bold text-slate-900">প্রজেক্টের লেনদেন</h3>
-              <button id="exportProjectCsvBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 hover:border-teal-500 hover:text-teal-700 text-[11px] font-semibold text-slate-600 transition">
+              <button id="exportProjectCsvBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 hover:border-teal-500 hover:text-teal-700 text-xs font-semibold text-slate-600 transition">
                 <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> এক্সেল (CSV)
               </button>
             </div>
@@ -782,9 +783,9 @@
             <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
               <i data-lucide="cloud" class="w-4 h-4 text-teal-700"></i> রিয়েল-টাইম ক্লাউড সিঙ্ক (Firebase Firestore)
             </h3>
-            <span id="cloudSyncBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">লোকাল মোড</span>
+            <span id="cloudSyncBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">লোকাল মোড</span>
           </div>
-          <div id="cloudShardInfo" class="mb-3 px-3 py-2 rounded-xl bg-teal-50/70 border border-teal-100 text-[11px] text-teal-800 flex items-center justify-between gap-2">
+          <div id="cloudShardInfo" class="mb-3 px-3 py-2 rounded-xl bg-teal-50/70 border border-teal-100 text-xs text-teal-800 flex items-center justify-between gap-2">
             <span>প্রতিটি সেকশন ও এন্ট্রি আলাদা ক্লাউড ডকুমেন্টে সংরক্ষিত (১ MB লিমিট নিরাপদ)</span>
             <span id="cloudShardCount" class="font-bold shrink-0"></span>
           </div>
@@ -796,6 +797,26 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <button id="disconnectCloudBtn" type="button" class="hidden px-3.5 py-2 rounded-xl border border-rose-200 text-rose-700 bg-rose-50 hover:bg-rose-100 text-xs font-semibold transition">সিঙ্ক বিচ্ছিন্ন করুন</button>
               <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition ml-auto">ক্লাউড সিঙ্ক চালু করুন</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Background Push Notification (FCM) Setup -->
+        <div class="card-surface rounded-3xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="bell-ring" class="w-4 h-4 text-teal-700"></i> ব্যাকগ্রাউন্ড পুশ নোটিফিকেশন (অ্যাপ বন্ধ থাকলেও)
+            </h3>
+            <span id="fcmDeviceCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700">০ ডিভাইস</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-3 leading-relaxed">
+            Firebase Console → Project Settings → Cloud Messaging → Web Push certificates থেকে পাওয়া <strong>Key pair (VAPID Key)</strong> এখানে একবার সেভ করলেই সবার ফোনে অ্যাপ বন্ধ থাকলেও ব্যাকগ্রাউন্ড নোটিফিকেশন যাবে।
+          </p>
+          <form id="fcmVapidForm" class="space-y-3">
+            <input id="fcmVapidInput" type="text" placeholder="BNx... (Firebase Web Push VAPID Key)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs font-mono focus:outline-none focus:border-teal-600" />
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button id="testBgPushBtn" type="button" class="px-3.5 py-2 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-semibold transition">টেস্ট পুশ পাঠান</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition ml-auto">VAPID Key সংরক্ষণ</button>
             </div>
           </form>
         </div>
@@ -824,19 +845,19 @@
     <!-- Mobile Bottom Navigation -->
     <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1.5 py-1.5">
       <div id="mobileNavGrid" class="grid grid-cols-4 gap-1 max-w-md mx-auto">
-        <button type="button" data-tab="home" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition">
+        <button type="button" data-tab="home" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
           <i data-lucide="home" class="w-4 h-4 mb-0.5"></i> মূল পাতা
         </button>
-        <button type="button" data-tab="projects" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition">
+        <button type="button" data-tab="projects" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
           <i data-lucide="briefcase" class="w-4 h-4 mb-0.5"></i> প্রজেক্ট
         </button>
-        <button type="button" data-tab="history" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition">
+        <button type="button" data-tab="history" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
           <i data-lucide="clock" class="w-4 h-4 mb-0.5"></i> হিস্ট্রি
         </button>
-        <button type="button" data-tab="profile" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition">
+        <button type="button" data-tab="profile" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
           <i data-lucide="user-circle" class="w-4 h-4 mb-0.5"></i> প্রোফাইল
         </button>
-        <button type="button" data-tab="admin" id="mobileAdminTab" class="mobile-tab hidden flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition">
+        <button type="button" data-tab="admin" id="mobileAdminTab" class="mobile-tab hidden flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
           <i data-lucide="shield-check" class="w-4 h-4 mb-0.5"></i> অ্যাডমিন
         </button>
       </div>
@@ -860,7 +881,7 @@
           <span id="headerUserAvatar" class="w-10 h-10 rounded-xl bg-teal-700 text-white text-xs font-bold flex items-center justify-center overflow-hidden shrink-0">অ্যা</span>
           <div class="min-w-0 flex-1">
             <div id="headerUserName" class="text-sm font-bold text-slate-900 truncate">অ্যাডমিন</div>
-            <div id="drawerUserMeta" class="text-[11px] text-slate-500 truncate">প্রোফাইল দেখুন</div>
+            <div id="drawerUserMeta" class="text-xs text-slate-500 truncate">প্রোফাইল দেখুন</div>
           </div>
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
         </button>
@@ -871,7 +892,7 @@
             <span id="syncStatusDot" title="লোকাল মোড" class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>
             <span id="drawerSyncLabel">লোকাল মোড</span>
           </div>
-          <span class="text-[10px] text-slate-400">স্ট্যাটাস</span>
+          <span class="text-xs text-slate-400">স্ট্যাটাস</span>
         </div>
 
         <!-- Extra Tools & Actions -->
@@ -881,14 +902,14 @@
               <i id="themeToggleIcon" data-lucide="moon" class="w-4 h-4 text-teal-700"></i>
               <span id="themeToggleLabel">ডার্ক মোড</span>
             </span>
-            <span id="themeTogglePill" class="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-semibold text-slate-500">বন্ধ</span>
+            <span id="themeTogglePill" class="px-2 py-0.5 rounded-full bg-slate-100 text-xs font-semibold text-slate-500">বন্ধ</span>
           </button>
           <button id="notifToggleBtn" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 text-sm font-medium transition text-left">
             <span class="inline-flex items-center gap-3">
               <i id="notifToggleIcon" data-lucide="bell-ring" class="w-4 h-4 text-teal-700"></i>
               <span>মোবাইল নোটিফিকেশন</span>
             </span>
-            <span id="notifTogglePill" class="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-semibold text-slate-500">বন্ধ</span>
+            <span id="notifTogglePill" class="px-2 py-0.5 rounded-full bg-slate-100 text-xs font-semibold text-slate-500">বন্ধ</span>
           </button>
           <button id="drawerAllDuesBtn" type="button" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 text-sm font-medium transition text-left">
             <i data-lucide="wallet-cards" class="w-4 h-4 text-amber-600"></i>
@@ -996,10 +1017,8 @@
 
       function applyCashflowCollapseUI() {
         const body = document.getElementById('cashflowChartBody');
-        const txt = document.getElementById('cashflowToggleText');
         const icon = document.getElementById('cashflowToggleIcon');
         if (body) body.classList.toggle('hidden', !isCashflowOpen);
-        if (txt) txt.textContent = isCashflowOpen ? 'লুকান' : 'দেখুন';
         if (icon) icon.style.transform = isCashflowOpen ? 'rotate(180deg)' : 'rotate(0deg)';
       }
 
@@ -1101,6 +1120,7 @@
           history: [],
           archivedHistory: {},
           notifications: [],
+          fcmTokens: {},
           updatedAt: 0
         };
       }
@@ -1182,6 +1202,7 @@
           parsed.archivedHistory = {};
         }
         if (!Array.isArray(parsed.notifications)) parsed.notifications = [];
+        if (!parsed.fcmTokens || typeof parsed.fcmTokens !== 'object' || Array.isArray(parsed.fcmTokens)) parsed.fcmTokens = {};
         return parsed;
       }
 
@@ -1271,6 +1292,14 @@
           shards['notif__' + nKey] = { _kind: 'notif', _order: nIdx, ...ntf };
         });
 
+        const fcmMap = st.fcmTokens || {};
+        Object.keys(fcmMap).forEach(tkKey => {
+          const item = fcmMap[tkKey];
+          if (item && item.token) {
+            shards['fcm__' + cleanDocKey(tkKey)] = { _kind: 'fcm', key: tkKey, ...item };
+          }
+        });
+
         return shards;
       }
 
@@ -1287,6 +1316,7 @@
         const logDocs = [];
         const archivedHistory = {};
         const notifDocs = [];
+        const fcmTokens = {};
 
         Object.keys(shardMap).forEach(docId => {
           if (docId === 'settings' || docId === 'main') return;
@@ -1317,6 +1347,9 @@
             if (Array.isArray(d.items)) archivedHistory[ym] = d.items;
           } else if (d._kind === 'notif' || docId.startsWith('notif__')) {
             notifDocs.push(d);
+          } else if (d._kind === 'fcm' || docId.startsWith('fcm__')) {
+            const k = d.key || docId.replace('fcm__', '');
+            if (d.token) fcmTokens[k] = { userId: d.userId || '', token: d.token, updatedAt: d.updatedAt || 0 };
           }
         });
 
@@ -1356,6 +1389,7 @@
           history: logDocs.map(stripMeta),
           archivedHistory,
           notifications: notifDocs.slice(0, 50).map(stripMeta),
+          fcmTokens,
           updatedAt: base.updatedAt || 0
         });
       }
@@ -1498,7 +1532,7 @@
         }
         if (badge) {
           badge.textContent = cloudSyncConnected ? 'লাইভ সিঙ্ক চালু' : 'লোকাল মোড';
-          badge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${cloudSyncConnected ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`;
+          badge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${cloudSyncConnected ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`;
         }
         if (discBtn) {
           discBtn.classList.toggle('hidden', !cloudSyncConnected);
@@ -1908,7 +1942,88 @@
         if (state.notifications.length > 50) state.notifications.length = 50;
         lastNotifiedTs = nowTs;
         try { localStorage.setItem(LAST_NOTIF_SEEN_KEY, String(lastNotifiedTs)); } catch (e) {}
+        dispatchBackgroundPush(`হিসাবঘর · ${action}`, `${acc.name}: ${detail}`, currentUser.id);
         autoArchiveOldHistory();
+      }
+
+      // ================= BACKGROUND FCM PUSH (VERCEL SERVERLESS) =================
+      let fcmInitialized = false;
+      function isProdWebOrigin() {
+        return window.location.protocol === 'https:' && !window.location.hostname.includes('googleusercontent');
+      }
+
+      async function registerFcmDeviceToken(silent = true) {
+        if (!isProdWebOrigin() || !currentUser) return false;
+        const vapidKey = (state.business && state.business.fcmVapidKey || '').trim();
+        if (!vapidKey) return false;
+        if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+        try {
+          await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+          await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+          if (!window.firebase || !window.firebase.messaging) return false;
+          if (!window.firebase.apps.length) {
+            window.firebase.initializeApp(DEFAULT_FIREBASE_CONFIG);
+          }
+          const swReg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+          const messaging = window.firebase.messaging();
+          const token = await messaging.getToken({ vapidKey, serviceWorkerRegistration: swReg });
+          if (token) {
+            const shortKey = `${currentUser.id}_${token.slice(-14)}`;
+            state.fcmTokens = state.fcmTokens || {};
+            const existing = state.fcmTokens[shortKey];
+            if (!existing || existing.token !== token || existing.userId !== currentUser.id) {
+              state.fcmTokens[shortKey] = { userId: currentUser.id, token, updatedAt: Date.now() };
+              saveState();
+            }
+            if (!fcmInitialized) {
+              fcmInitialized = true;
+              messaging.onMessage((payload) => {
+                const t = payload?.notification?.title || 'হিসাবঘর';
+                const b = payload?.notification?.body || '';
+                if (b) {
+                  showToast(`${t} — ${b}`, 'info');
+                  playNotifChime();
+                }
+              });
+            }
+            return true;
+          }
+        } catch (err) {
+          if (!silent) showToast('ব্যাকগ্রাউন্ড পুশ টোকেন তৈরি করা যায়নি — VAPID Key যাচাই করুন।', 'error');
+        }
+        return false;
+      }
+
+      function dispatchBackgroundPush(title, body, excludeUserId, includeSelf = false) {
+        if (!isProdWebOrigin()) return;
+        const fcmMap = state.fcmTokens || {};
+        const tokens = [];
+        Object.keys(fcmMap).forEach(k => {
+          const item = fcmMap[k];
+          if (!item || !item.token) return;
+          if (!includeSelf && excludeUserId && item.userId === excludeUserId) return;
+          if (!tokens.includes(item.token)) tokens.push(item.token);
+        });
+        if (!tokens.length) return;
+        fetch('/api/send-push', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, body, tokens })
+        })
+          .then(r => r.ok ? r.json() : null)
+          .then(res => {
+            if (res && Array.isArray(res.invalidTokens) && res.invalidTokens.length > 0) {
+              let removed = false;
+              Object.keys(state.fcmTokens || {}).forEach(k => {
+                if (res.invalidTokens.includes(state.fcmTokens[k]?.token)) {
+                  delete state.fcmTokens[k];
+                  removed = true;
+                }
+              });
+              if (removed) saveState();
+            }
+          })
+          .catch(() => {});
       }
 
       // ================= FREE REAL-TIME NOTIFICATION SYSTEM =================
@@ -1938,8 +2053,8 @@
         if (pill) {
           pill.textContent = active ? 'চালু' : 'বন্ধ';
           pill.className = active
-            ? 'px-2 py-0.5 rounded-full bg-emerald-50 text-[10px] font-semibold text-emerald-700'
-            : 'px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-semibold text-slate-500';
+            ? 'px-2 py-0.5 rounded-full bg-emerald-50 text-xs font-semibold text-emerald-700'
+            : 'px-2 py-0.5 rounded-full bg-slate-100 text-xs font-semibold text-slate-500';
         }
         const badge = document.getElementById('notifUnreadBadge');
         if (badge && currentUser) {
@@ -1967,7 +2082,8 @@
             isNotifEnabled = true;
             try { localStorage.setItem(NOTIF_PREF_KEY, '1'); } catch (e) {}
             updateNotifUI();
-            showToast('নোটিফিকেশন চালু হয়েছে! নতুন লেনদেন হলেই অ্যালার্ট পাবেন।');
+            registerFcmDeviceToken(true);
+            showToast('নোটিফিকেশন চালু হয়েছে! অ্যাপ বন্ধ থাকলেও অ্যালার্ট পাবেন।');
             fireDeviceNotification('হিসাবঘর — নোটিফিকেশন চালু', 'কেউ টাকা জমা, উত্তোলন বা হিসাব আপডেট করলেই সাথে সাথে অ্যালার্ট পাবেন।', 'hisabghor-test');
           } else {
             showToast('নোটিফিকেশন অনুমতি দেওয়া হয়নি — ফোনের ব্রাউজার সেটিংস থেকে চালু করুন।', 'error');
@@ -2022,7 +2138,7 @@
             <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-teal-50/70 border border-teal-100">
               <div class="text-xs text-teal-900">
                 <div class="font-bold">মোবাইল পপ-আপ নোটিফিকেশন</div>
-                <div class="text-[11px] text-teal-700">${notifActive ? 'চালু আছে — নতুন লেনদেনেই অ্যালার্ট পাবেন' : 'চালু করলে লেনদেনের সাথে সাথে অ্যালার্ট পাবেন'}</div>
+                <div class="text-xs text-teal-700">${notifActive ? 'চালু আছে — নতুন লেনদেনেই অ্যালার্ট পাবেন' : 'চালু করলে লেনদেনের সাথে সাথে অ্যালার্ট পাবেন'}</div>
               </div>
               <button type="button" id="modalToggleNotifBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition ${notifActive ? 'bg-white border border-teal-200 text-teal-800' : 'bg-teal-700 text-white hover:bg-teal-800'}">
                 ${notifActive ? 'বন্ধ করুন' : 'চালু করুন'}
@@ -2030,7 +2146,7 @@
             </div>
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-700">সাম্প্রতিক অ্যালার্ট (${toBnDigits(list.length)})</span>
-              ${list.length > 0 ? `<button type="button" id="markAllNotifReadBtn" class="text-[11px] font-semibold text-teal-700 hover:underline">সব পড়া হয়েছে</button>` : ''}
+              ${list.length > 0 ? `<button type="button" id="markAllNotifReadBtn" class="text-xs font-semibold text-teal-700 hover:underline">সব পড়া হয়েছে</button>` : ''}
             </div>
             <div class="space-y-2 max-h-[52vh] overflow-y-auto pr-1">
               ${list.length === 0 ? `<p class="text-xs text-slate-400 text-center py-8">এখনো কোনো নোটিফিকেশন নেই।</p>` : list.map(n => {
@@ -2042,7 +2158,7 @@
                         ${isUnread ? '<span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>' : ''}
                         ${escapeHtml(n.title)}
                       </span>
-                      <span class="text-[10px] text-slate-400">${formatTimestamp(n.timestamp)}</span>
+                      <span class="text-xs text-slate-400">${formatTimestamp(n.timestamp)}</span>
                     </div>
                     <p class="text-xs text-slate-600 mt-0.5 break-words">${escapeHtml(n.body)}</p>
                   </div>
@@ -2084,7 +2200,7 @@
               <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-bold text-slate-900">${escapeHtml(h.byName || 'ব্যবহারকারী')} <span class="font-normal text-slate-500">(${escapeHtml(h.byRole || '')})</span></span>
-                  <span class="text-[10px] text-slate-400">${formatTimestamp(h.at)}</span>
+                  <span class="text-xs text-slate-400">${formatTimestamp(h.at)}</span>
                 </div>
                 <p class="text-xs text-slate-700 leading-relaxed break-words">${escapeHtml(h.summary || '')}</p>
               </div>
@@ -2430,6 +2546,9 @@
         if (drawerAdminBtn) drawerAdminBtn.classList.toggle('hidden', !currentUser.isAdmin);
         updateCloudSyncIndicators();
         updateNotifUI();
+        if (isNotifEnabled && ('Notification' in window) && Notification.permission === 'granted') {
+          registerFcmDeviceToken(true);
+        }
 
         const headerAvatar = document.getElementById('headerUserAvatar');
         if (acc.photo) {
@@ -2470,7 +2589,7 @@
         document.querySelectorAll('.mobile-tab').forEach(btn => {
           const isActive = btn.getAttribute('data-tab') === activeTab;
           const isHidden = btn.id === 'mobileAdminTab' && !currentUser.isAdmin;
-          btn.className = `mobile-tab ${isHidden ? 'hidden' : 'flex'} flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition ${
+          btn.className = `mobile-tab ${isHidden ? 'hidden' : 'flex'} flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition ${
             isActive ? 'text-teal-700 bg-teal-50/80' : 'text-slate-500'
           }`;
         });
@@ -2537,24 +2656,24 @@
                   ${renderAvatarHtml(p, 'w-10 h-10 text-xs rounded-xl')}
                   <div class="min-w-0">
                     <div class="font-bold text-slate-900 text-sm truncate">${escapeHtml(p.name)}</div>
-                    <div class="text-[11px] text-slate-500 tabular-nums truncate">${escapeHtml(p.phone || (isMe ? 'আপনার প্রোফাইল' : 'অংশীদার'))}</div>
+                    <div class="text-xs text-slate-500 tabular-nums truncate">${escapeHtml(p.phone || (isMe ? 'আপনার প্রোফাইল' : 'অংশীদার'))}</div>
                   </div>
                 </div>
-                <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold shrink-0 ${isMe ? 'bg-teal-50 text-teal-700' : 'bg-slate-100 text-slate-500'}">
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold shrink-0 ${isMe ? 'bg-teal-50 text-teal-700' : 'bg-slate-100 text-slate-500'}">
                   ${isMe ? 'আমি' : 'দেখুন'}
                 </span>
               </div>
               <div class="flex items-baseline justify-between border-t border-slate-100 pt-2.5">
                 <div>
-                  <div class="text-[10px] text-slate-400">জমা</div>
+                  <div class="text-xs text-slate-400">জমা</div>
                   <div class="text-xs font-semibold text-emerald-700 tabular-nums">${displayMoney(stats.deposit)}</div>
                 </div>
                 <div class="text-right">
-                  <div class="text-[10px] text-slate-400">উত্তোলন</div>
+                  <div class="text-xs text-slate-400">উত্তোলন</div>
                   <div class="text-xs font-semibold text-rose-600 tabular-nums">${displayMoney(stats.withdraw)}</div>
                 </div>
                 <div class="text-right">
-                  <div class="text-[10px] text-slate-400">নিট</div>
+                  <div class="text-xs text-slate-400">নিট</div>
                   <div class="text-xs font-bold text-slate-900 tabular-nums">${displayMoney(stats.net)}</div>
                 </div>
               </div>
@@ -2616,7 +2735,7 @@
                 <div class="w-2.5 sm:w-3.5 rounded-t-md transition-all duration-300 ${m.inflow > 0 ? 'bg-teal-600' : 'bg-slate-200/70'}" style="height:${inPct}%"></div>
                 <div class="w-2.5 sm:w-3.5 rounded-t-md transition-all duration-300 ${m.outflow > 0 ? 'bg-rose-400' : 'bg-slate-200/70'}" style="height:${outPct}%"></div>
               </div>
-              <span class="text-[10px] font-medium text-slate-400">${m.label}</span>
+              <span class="text-xs font-medium text-slate-400">${m.label}</span>
             </div>
           `;
         }).join('');
@@ -2683,24 +2802,24 @@
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="font-semibold text-slate-900 text-sm">${escapeHtml(whoLabel)}</span>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isJoint ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-200/70 text-slate-600'}">
+                      <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${isJoint ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-200/70 text-slate-600'}">
                         ${isJoint ? 'সম্মিলিত' : 'একক'}
                       </span>
-                      ${isJoint ? `<span class="text-[10px] text-teal-700 font-medium">যাচাই: ${toBnDigits(verifiedList.length)}/${toBnDigits(state.partners.length)}</span>` : ''}
+                      ${isJoint ? `<span class="text-xs text-teal-700 font-medium">যাচাই: ${toBnDigits(verifiedList.length)}/${toBnDigits(state.partners.length)}</span>` : ''}
                     </div>
                     ${tx.note ? `<p class="text-xs text-slate-500 mt-0.5 break-words">${escapeHtml(tx.note)}</p>` : ''}
                     <div class="flex flex-wrap items-center gap-2.5 mt-1.5">
-                      <button type="button" data-share-wa="${tx.id}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline">
+                      <button type="button" data-share-wa="${tx.id}" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline">
                         <i data-lucide="share-2" class="w-3 h-3"></i> শেয়ার
                       </button>
-                      ${tx.receipt ? `<button type="button" data-open-receipt="${tx.id}" class="inline-flex items-center gap-1 text-[11px] font-medium text-teal-700 hover:underline"><i data-lucide="image" class="w-3 h-3"></i> রসিদ</button>` : ''}
-                      ${canVerify ? `<button type="button" data-verify-tx="${tx.id}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2 py-0.5 rounded-lg transition"><i data-lucide="check-circle-2" class="w-3 h-3"></i> যাচাই করুন</button>` : ''}
-                      ${(tx.editHistory && tx.editHistory.length > 0) ? `<button type="button" data-tx-edit-hist="${tx.id}" class="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded-lg transition"><i data-lucide="history" class="w-3 h-3"></i> এডিট হিস্ট্রি (${toBnDigits(tx.editHistory.length)})</button>` : ''}
+                      ${tx.receipt ? `<button type="button" data-open-receipt="${tx.id}" title="রসিদ দেখুন" aria-label="রসিদ দেখুন" class="w-7 h-7 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 inline-flex items-center justify-center transition"><i data-lucide="image" class="w-3.5 h-3.5"></i></button>` : ''}
+                      ${canVerify ? `<button type="button" data-verify-tx="${tx.id}" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg transition"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> যাচাই করুন</button>` : ''}
+                      ${(tx.editHistory && tx.editHistory.length > 0) ? `<button type="button" data-tx-edit-hist="${tx.id}" title="এডিট হিস্ট্রি দেখুন" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded-lg transition"><i data-lucide="history" class="w-3.5 h-3.5"></i> ${toBnDigits(tx.editHistory.length)}</button>` : ''}
                       ${(currentUser.isAdmin || tx.scope === 'joint' || tx.partnerId === currentUser.id || tx.createdBy === currentUser.id) ? `
-                        <button type="button" data-edit-tx="${tx.id}" class="text-[11px] font-medium text-slate-500 hover:text-indigo-700">এডিট</button>
+                        <button type="button" data-edit-tx="${tx.id}" title="এডিট" aria-label="এডিট" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-500 hover:text-indigo-700 inline-flex items-center justify-center transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                       ` : ''}
                       ${currentUser.isAdmin ? `
-                        <button type="button" data-del-tx="${tx.id}" class="text-[11px] font-medium text-slate-400 hover:text-rose-600">মুছুন</button>
+                        <button type="button" data-del-tx="${tx.id}" title="মুছুন" aria-label="মুছুন" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 inline-flex items-center justify-center transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                       ` : ''}
                     </div>
                   </div>
@@ -2709,7 +2828,7 @@
                   <div class="text-sm font-bold tabular-nums ${isDep ? 'text-emerald-700' : 'text-rose-600'}">
                     ${isDep ? '+' : '-'}${formatTaka(tx.amount)}
                   </div>
-                  <div class="text-[10px] text-slate-400 leading-tight mt-0.5 break-words">${formatTakaWords(tx.amount)}</div>
+                  <div class="text-[11px] text-slate-400 leading-tight mt-0.5 break-words">${formatTakaWords(tx.amount)}</div>
                 </div>
               </div>
             `;
@@ -2717,7 +2836,7 @@
 
           return `
             <div>
-              <div class="text-[11px] font-semibold text-slate-400 mb-2 px-1">${formatBnDate(dateKey)}</div>
+              <div class="text-xs font-semibold text-slate-400 mb-2 px-1">${formatBnDate(dateKey)}</div>
               <div class="space-y-2">${rows}</div>
             </div>
           `;
@@ -2827,7 +2946,7 @@
               ` : `
                 <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 flex items-center justify-between">
                   <span>${escapeHtml(acc.name)}</span>
-                  <span class="text-[11px] font-normal text-slate-400">আপনার প্রোফাইল</span>
+                  <span class="text-xs font-normal text-slate-400">আপনার প্রোফাইল</span>
                 </div>
               `}
             </div>
@@ -2843,14 +2962,14 @@
               </div>
             </div>
 
-            <p id="txAmountWordsHint" class="text-[11px] font-medium text-teal-700 -mt-2 min-h-[16px] leading-snug"></p>
+            <p id="txAmountWordsHint" class="text-xs font-medium text-teal-700 -mt-2 min-h-[16px] leading-snug"></p>
 
             <!-- Quick Amount Preset Chips -->
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-add-amt="5000" class="tx-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-[11px] font-semibold text-slate-600 transition">+৳৫,০০০</button>
-              <button type="button" data-add-amt="10000" class="tx-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-[11px] font-semibold text-slate-600 transition">+৳১০,০০০</button>
-              <button type="button" data-add-amt="50000" class="tx-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-[11px] font-semibold text-slate-600 transition">+৳৫০,০০০</button>
-              <button type="button" data-add-amt="100000" class="tx-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-[11px] font-semibold text-slate-600 transition">+৳১,০০,০০০</button>
+              <button type="button" data-add-amt="5000" class="tx-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-xs font-semibold text-slate-600 transition">+৳৫,০০০</button>
+              <button type="button" data-add-amt="10000" class="tx-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-xs font-semibold text-slate-600 transition">+৳১০,০০০</button>
+              <button type="button" data-add-amt="50000" class="tx-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-xs font-semibold text-slate-600 transition">+৳৫০,০০০</button>
+              <button type="button" data-add-amt="100000" class="tx-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 text-xs font-semibold text-slate-600 transition">+৳১,০০,০০০</button>
             </div>
 
             <div>
@@ -3000,22 +3119,22 @@
                   <div class="text-xs text-slate-500 truncate">${escapeHtml(partner.role || 'অংশীদার')}${partner.phone ? ' · ' + escapeHtml(partner.phone) : ''}</div>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold shrink-0 ${isSelf ? 'bg-teal-50 text-teal-700' : 'bg-slate-200/80 text-slate-600'}">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 ${isSelf ? 'bg-teal-50 text-teal-700' : 'bg-slate-200/80 text-slate-600'}">
                 ${isSelf ? 'নিজস্ব' : 'শুধু দেখার জন্য'}
               </span>
             </div>
 
             <div class="grid grid-cols-3 gap-2.5">
               <div class="p-3 rounded-2xl bg-emerald-50/70 text-center">
-                <div class="text-[10px] text-emerald-700">মোট জমা</div>
+                <div class="text-xs text-emerald-700">মোট জমা</div>
                 <div class="text-sm font-bold text-emerald-800 tabular-nums mt-0.5">${formatTaka(sum.deposit)}</div>
               </div>
               <div class="p-3 rounded-2xl bg-rose-50/70 text-center">
-                <div class="text-[10px] text-rose-700">মোট উত্তোলন</div>
+                <div class="text-xs text-rose-700">মোট উত্তোলন</div>
                 <div class="text-sm font-bold text-rose-800 tabular-nums mt-0.5">${formatTaka(sum.withdraw)}</div>
               </div>
               <div class="p-3 rounded-2xl bg-slate-100 text-center">
-                <div class="text-[10px] text-slate-600">নিট স্থিতি</div>
+                <div class="text-xs text-slate-600">নিট স্থিতি</div>
                 <div class="text-sm font-bold text-slate-900 tabular-nums mt-0.5">${formatTaka(sum.net)}</div>
               </div>
             </div>
@@ -3030,7 +3149,7 @@
                     <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-100 bg-white">
                       <div>
                         <div class="text-xs font-semibold text-slate-800">${t.type === 'deposit' ? 'টাকা জমা' : 'টাকা উত্তোলন'}</div>
-                        <div class="text-[11px] text-slate-400">${formatBnDate(t.date)}${t.note ? ' · ' + escapeHtml(t.note) : ''}</div>
+                        <div class="text-xs text-slate-400">${formatBnDate(t.date)}${t.note ? ' · ' + escapeHtml(t.note) : ''}</div>
                       </div>
                       <div class="text-xs font-bold tabular-nums ${t.type === 'deposit' ? 'text-emerald-700' : 'text-rose-600'}">
                         ${t.type === 'deposit' ? '+' : '-'}${formatTaka(t.amount)}
@@ -3065,7 +3184,7 @@
           <div class="space-y-4">
             <div class="flex items-center justify-between p-3.5 rounded-2xl bg-amber-50 border border-amber-200/70">
               <div>
-                <div class="text-[11px] font-semibold text-amber-800">মোট বকেয়া পাওনা (${toBnDigits(dues.length)} টি)</div>
+                <div class="text-xs font-semibold text-amber-800">মোট বকেয়া পাওনা (${toBnDigits(dues.length)} টি)</div>
                 <div class="text-lg font-bold text-amber-900 tabular-nums">${formatTaka(totalDueAmt)}</div>
               </div>
               <i data-lucide="wallet-cards" class="w-6 h-6 text-amber-600"></i>
@@ -3079,11 +3198,11 @@
                   <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-100 bg-slate-50/50">
                     <div class="min-w-0">
                       <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.entry.title)}</div>
-                      <div class="text-[11px] text-slate-500 truncate">${escapeHtml(item.projectName)} · ${formatBnDate(item.entry.date)}</div>
+                      <div class="text-xs text-slate-500 truncate">${escapeHtml(item.projectName)} · ${formatBnDate(item.entry.date)}</div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                       <span class="text-xs font-bold text-amber-700 tabular-nums">${formatTaka(item.entry.amount)}</span>
-                      <button type="button" data-pay-due-proj="${item.projectId}" data-pay-due-id="${item.entry.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition">
+                      <button type="button" data-pay-due-proj="${item.projectId}" data-pay-due-id="${item.entry.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
                         পরিশোধ
                       </button>
                     </div>
@@ -3162,7 +3281,7 @@
                           ${r.profit >= 0 ? 'লাভ ' : 'ক্ষতি '}${formatTaka(Math.abs(r.profit))}
                         </span>
                       </div>
-                      <div class="flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+                      <div class="flex items-center justify-between text-xs text-slate-500 tabular-nums">
                         <span>খরচ: ${formatTaka(r.exp)}</span>
                         <span>বিল: ${formatTaka(r.bill)}</span>
                         <span>আটক জামানত: ${formatTaka(r.secLocked)}</span>
@@ -3260,18 +3379,18 @@
               <div class="flex items-start justify-between gap-2 mb-2.5">
                 <div class="min-w-0">
                   <h3 class="font-bold text-slate-900 text-base truncate group-hover:text-teal-800">${escapeHtml(pr.name)}</h3>
-                  <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-[11px] text-slate-500">
+                  <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-xs text-slate-500">
                     ${pr.workOrder ? `<span class="font-medium text-slate-600">WO: ${escapeHtml(pr.workOrder)}</span>` : ''}
                     ${pr.deadline ? `<span>· ডেডলাইন: ${formatBnDate(pr.deadline)}</span>` : ''}
                     ${!pr.workOrder && !pr.deadline && pr.note ? `<span class="truncate">${escapeHtml(pr.note)}</span>` : ''}
                   </div>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${isCompleted ? 'bg-slate-100 text-slate-600' : 'bg-teal-50 text-teal-700'}">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0 ${isCompleted ? 'bg-slate-100 text-slate-600' : 'bg-teal-50 text-teal-700'}">
                   ${isCompleted ? 'সম্পন্ন' : 'চলমান'}
                 </span>
               </div>
               <div class="mb-3">
-                <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
                   <span>অগ্রগতি</span>
                   <span class="font-semibold text-teal-700 tabular-nums">${toBnDigits(progress)}%</span>
                 </div>
@@ -3281,15 +3400,15 @@
               </div>
               <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100">
                 <div>
-                  <div class="text-[10px] text-slate-400">খরচ</div>
+                  <div class="text-xs text-slate-400">খরচ</div>
                   <div class="text-xs font-bold text-rose-600 tabular-nums">${formatTaka(exp)}</div>
                 </div>
                 <div>
-                  <div class="text-[10px] text-slate-400">বিল প্রাপ্তি</div>
+                  <div class="text-xs text-slate-400">বিল প্রাপ্তি</div>
                   <div class="text-xs font-bold text-emerald-700 tabular-nums">${formatTaka(bill)}</div>
                 </div>
                 <div class="text-right">
-                  <div class="text-[10px] text-slate-400">নিট লাভ/ক্ষতি</div>
+                  <div class="text-xs text-slate-400">নিট লাভ/ক্ষতি</div>
                   <div class="text-xs font-bold tabular-nums ${profit >= 0 ? 'text-teal-700' : 'text-rose-600'}">${formatTaka(profit)}</div>
                 </div>
               </div>
@@ -3316,7 +3435,7 @@
         const badge = document.getElementById('detailProjectStatus');
         const isComp = pr.status === 'completed';
         badge.textContent = isComp ? 'সম্পন্ন' : 'চলমান';
-        badge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isComp ? 'bg-slate-100 text-slate-600' : 'bg-teal-50 text-teal-700'}`;
+        badge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${isComp ? 'bg-slate-100 text-slate-600' : 'bg-teal-50 text-teal-700'}`;
         document.getElementById('detailProjectNote').textContent = [
           pr.budget ? `বাজেট: ${formatTaka(pr.budget)}` : '',
           pr.note || ''
@@ -3324,8 +3443,8 @@
 
         const metaRow = document.getElementById('detailProjectMetaRow');
         const chips = [];
-        if (pr.workOrder) chips.push(`<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-medium">ওয়ার্ক অর্ডার: ${escapeHtml(pr.workOrder)}</span>`);
-        if (pr.deadline) chips.push(`<span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 text-[11px] font-medium">ডেডলাইন: ${formatBnDate(pr.deadline)}</span>`);
+        if (pr.workOrder) chips.push(`<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">ওয়ার্ক অর্ডার: ${escapeHtml(pr.workOrder)}</span>`);
+        if (pr.deadline) chips.push(`<span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 text-xs font-medium">ডেডলাইন: ${formatBnDate(pr.deadline)}</span>`);
         metaRow.innerHTML = chips.join('');
 
         const progress = Math.min(100, Math.max(0, Number(pr.progress) || (isComp ? 100 : 0)));
@@ -3379,8 +3498,8 @@
               <button type="button" data-view-site-photo="${ph.id}" class="w-full h-full block">
                 <img src="${ph.dataUrl}" alt="${escapeHtml(ph.caption || 'সাইট ছবি')}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200" />
                 <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent p-2 text-left">
-                  <div class="text-[11px] font-semibold text-white truncate">${escapeHtml(ph.caption || 'সাইটের কাজ')}</div>
-                  <div class="text-[9px] text-slate-200">${formatBnDate(ph.date)}</div>
+                  <div class="text-xs font-semibold text-white truncate">${escapeHtml(ph.caption || 'সাইটের কাজ')}</div>
+                  <div class="text-xs text-slate-200">${formatBnDate(ph.date)}</div>
                 </div>
               </button>
               ${currentUser.isAdmin ? `
@@ -3428,26 +3547,26 @@
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="font-semibold text-sm text-slate-900">${escapeHtml(e.title)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${kindMeta.bg}">${kindMeta.label}</span>
-                  ${e.kind === 'expense' && e.category ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-200/70 text-slate-700">${escapeHtml(e.category)}</span>` : ''}
+                  <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${kindMeta.bg}">${kindMeta.label}</span>
+                  ${e.kind === 'expense' && e.category ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-200/70 text-slate-700">${escapeHtml(e.category)}</span>` : ''}
                 </div>
-                <div class="text-[11px] text-slate-400 mt-0.5">
+                <div class="text-xs text-slate-400 mt-0.5">
                   ${formatBnDate(e.date)}${e.kind === 'security' && e.releaseDate ? ` · ফেরতের তারিখ: <span class="text-amber-700 font-medium">${formatBnDate(e.releaseDate)}</span>` : ''}
                 </div>
                 <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                  ${e.kind === 'expense' && e.payStatus === 'due' ? `<button type="button" data-mark-paid="${e.id}" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-lg">পরিশোধ করুন</button>` : ''}
-                  ${e.kind === 'security' && e.payStatus === 'locked' ? `<button type="button" data-release-sec="${e.id}" class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2 py-0.5 rounded-lg">ফেরত পেয়েছি</button>` : ''}
-                  ${e.receipt ? `<button type="button" data-entry-receipt="${e.id}" class="text-[11px] font-medium text-teal-700 hover:underline">রসিদ</button>` : ''}
-                  ${(e.editHistory && e.editHistory.length > 0) ? `<button type="button" data-entry-edit-hist="${e.id}" class="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded-lg transition"><i data-lucide="history" class="w-3 h-3"></i> এডিট হিস্ট্রি (${toBnDigits(e.editHistory.length)})</button>` : ''}
-                  <button type="button" data-edit-entry="${e.id}" class="text-[11px] font-medium text-slate-500 hover:text-indigo-700">এডিট</button>
-                  ${currentUser.isAdmin ? `<button type="button" data-del-entry="${e.id}" class="text-[11px] font-medium text-slate-400 hover:text-rose-600">মুছুন</button>` : ''}
+                  ${e.kind === 'expense' && e.payStatus === 'due' ? `<button type="button" data-mark-paid="${e.id}" class="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-lg">পরিশোধ করুন</button>` : ''}
+                  ${e.kind === 'security' && e.payStatus === 'locked' ? `<button type="button" data-release-sec="${e.id}" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2 py-0.5 rounded-lg">ফেরত পেয়েছি</button>` : ''}
+                  ${e.receipt ? `<button type="button" data-entry-receipt="${e.id}" title="রসিদ দেখুন" aria-label="রসিদ দেখুন" class="w-7 h-7 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 inline-flex items-center justify-center transition"><i data-lucide="image" class="w-3.5 h-3.5"></i></button>` : ''}
+                  ${(e.editHistory && e.editHistory.length > 0) ? `<button type="button" data-entry-edit-hist="${e.id}" title="এডিট হিস্ট্রি দেখুন" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded-lg transition"><i data-lucide="history" class="w-3.5 h-3.5"></i> ${toBnDigits(e.editHistory.length)}</button>` : ''}
+                  <button type="button" data-edit-entry="${e.id}" title="এডিট" aria-label="এডিট" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-500 hover:text-indigo-700 inline-flex items-center justify-center transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                  ${currentUser.isAdmin ? `<button type="button" data-del-entry="${e.id}" title="মুছুন" aria-label="মুছুন" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 inline-flex items-center justify-center transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
                 </div>
               </div>
               <div class="text-right shrink-0 max-w-[140px]">
                 <div class="text-sm font-bold tabular-nums ${kindMeta.color}">
                   ${kindMeta.sign}${formatTaka(e.amount)}
                 </div>
-                <div class="text-[10px] text-slate-400 leading-tight mt-0.5 break-words">${formatTakaWords(e.amount)}</div>
+                <div class="text-[11px] text-slate-400 leading-tight mt-0.5 break-words">${formatTakaWords(e.amount)}</div>
               </div>
             </div>
           `;
@@ -3527,7 +3646,7 @@
               <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">বাজেট (ঐচ্ছিক)</label>
                 <input id="projBudgetInput" type="text" inputmode="numeric" value="${isEdit && editingProject.budget ? formatGroupedInput(editingProject.budget) : ''}" placeholder="যেমন: 10,00,000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm tabular-nums focus:outline-none focus:border-teal-600" />
-                <p id="projBudgetWordsHint" class="text-[10px] font-medium text-teal-700 mt-1 min-h-[14px] leading-snug"></p>
+                <p id="projBudgetWordsHint" class="text-xs font-medium text-teal-700 mt-1 min-h-[14px] leading-snug"></p>
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">অবস্থা</label>
@@ -3658,7 +3777,7 @@
               </div>
             </div>
 
-            <p id="entryAmountWordsHint" class="text-[11px] font-medium text-teal-700 -mt-2 min-h-[16px] leading-snug"></p>
+            <p id="entryAmountWordsHint" class="text-xs font-medium text-teal-700 -mt-2 min-h-[16px] leading-snug"></p>
 
             <div id="entryCategoryWrap" class="${initKind === 'expense' ? '' : 'hidden'}">
               <label class="block text-xs font-medium text-slate-600 mb-1.5">খরচের খাত (ক্যাটাগরি)</label>
@@ -3799,7 +3918,7 @@
               <div id="sitePhotoPreviewBox" class="space-y-1.5">
                 <i data-lucide="image-plus" class="w-7 h-7 text-slate-400 mx-auto"></i>
                 <div class="text-xs font-semibold text-slate-700">সাইটের ছবি নির্বাচন করুন</div>
-                <div class="text-[11px] text-slate-400">স্বয়ংক্রিয়ভাবে কমপ্রেস হয়ে দ্রুত সেভ হবে</div>
+                <div class="text-xs text-slate-400">স্বয়ংক্রিয়ভাবে কমপ্রেস হয়ে দ্রুত সেভ হবে</div>
               </div>
               <input id="sitePhotoFileInput" type="file" accept="image/*" required class="hidden" />
             </label>
@@ -3869,8 +3988,8 @@
         if (recentBtn && archBtn) {
           recentBtn.textContent = `সাম্প্রতিক (${toBnDigits(state.history.length)})`;
           archBtn.textContent = `আর্কাইভ (${toBnDigits(totalArchived)})`;
-          recentBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${historyTabMode === 'recent' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
-          archBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${historyTabMode === 'archive' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+          recentBtn.className = `px-3.5 py-1.5 rounded-xl text-[11px] font-semibold transition ${historyTabMode === 'recent' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
+          archBtn.className = `px-3.5 py-1.5 rounded-xl text-[11px] font-semibold transition ${historyTabMode === 'archive' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}`;
         }
 
         const badgeCount = historyTabMode === 'recent' ? state.history.length : totalArchived;
@@ -3892,14 +4011,14 @@
               <div class="rounded-2xl border border-slate-100 bg-slate-50/60 p-3.5 space-y-2.5">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-teal-800">${mLabel} — আর্কাইভ</span>
-                  <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 text-[10px] font-semibold">${toBnDigits(items.length)} টি</span>
+                  <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold">${toBnDigits(items.length)} টি</span>
                 </div>
                 <div class="space-y-2">
                   ${items.map(it => `
                     <div class="text-xs border-t border-slate-200/60 pt-2 first:border-0 first:pt-0">
                       <div class="flex flex-wrap items-center justify-between gap-1">
                         <span class="font-semibold text-slate-800">${escapeHtml(it.a)} <span class="font-normal text-slate-500">· ${escapeHtml(it.k)}</span></span>
-                        <span class="text-[10px] text-slate-400">${formatTimestamp(it.t)}</span>
+                        <span class="text-xs text-slate-400">${formatTimestamp(it.t)}</span>
                       </div>
                       <p class="text-slate-600 mt-0.5 break-words">${escapeHtml(it.d)}</p>
                     </div>
@@ -3928,9 +4047,9 @@
                   <span class="font-normal text-slate-500">· ${escapeHtml(item.action)}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] text-slate-400">${formatTimestamp(item.timestamp)}</span>
+                  <span class="text-xs text-slate-400">${formatTimestamp(item.timestamp)}</span>
                   ${currentUser.isAdmin ? `
-                    <button type="button" data-del-history="${item.id}" title="হিস্ট্রি মুছুন" class="text-slate-400 hover:text-rose-600 p-0.5 transition">
+                    <button type="button" data-del-history="${item.id}" title="হিস্ট্রি মুছুন" aria-label="হিস্ট্রি মুছুন" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 inline-flex items-center justify-center transition">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                   ` : ''}
@@ -3988,6 +4107,13 @@
         document.getElementById('adminBizSubInput').value = state.business.subtitle;
         const lockSel = document.getElementById('adminAutoLockSelect');
         if (lockSel) lockSel.value = String(state.business.autoLockMinutes ?? 5);
+        const vapidEl = document.getElementById('fcmVapidInput');
+        if (vapidEl && !vapidEl.value && state.business.fcmVapidKey) vapidEl.value = state.business.fcmVapidKey;
+        const devBadge = document.getElementById('fcmDeviceCountBadge');
+        if (devBadge) {
+          const cnt = Object.keys(state.fcmTokens || {}).length;
+          devBadge.textContent = `${toBnDigits(cnt)} ডিভাইস`;
+        }
         updateCloudSyncIndicators();
 
         try {
@@ -4545,6 +4671,32 @@
         saveState();
         renderApp();
         showToast('ব্যবসার তথ্য সংরক্ষিত হয়েছে।');
+      });
+
+      document.getElementById('fcmVapidForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const key = document.getElementById('fcmVapidInput').value.trim();
+        state.business.fcmVapidKey = key;
+        saveState();
+        if (key) {
+          registerFcmDeviceToken(false).then((ok) => {
+            renderAdmin();
+            if (ok) showToast('VAPID Key সংরক্ষিত ও আপনার ডিভাইস যুক্ত হয়েছে।');
+            else showToast('VAPID Key সংরক্ষিত হয়েছে। নোটিফিকেশন চালু করুন।');
+          });
+        } else {
+          showToast('VAPID Key মুছে ফেলা হয়েছে।', 'info');
+        }
+      });
+
+      document.getElementById('testBgPushBtn').addEventListener('click', () => {
+        const cnt = Object.keys(state.fcmTokens || {}).length;
+        if (!cnt) {
+          showToast('আগে VAPID Key সেভ করে ৩-বার মেনু থেকে মোবাইল নোটিফিকেশন চালু করুন।', 'error');
+          return;
+        }
+        dispatchBackgroundPush('হিসাবঘর — টেস্ট অ্যালার্ট', 'ব্যাকগ্রাউন্ড পুশ নোটিফিকেশন সঠিকভাবে কাজ করছে!', null, true);
+        showToast(`${toBnDigits(cnt)}টি ডিভাইসে টেস্ট পুশ পাঠানো হয়েছে।`);
       });
 
       document.getElementById('firebaseConfigForm').addEventListener('submit', (e) => {
